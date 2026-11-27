@@ -12,17 +12,6 @@
         <p>Access the control panel to view registered students, analytics, and metrics.</p>
     </div>
 
-    <!-- Quick Credentials Helper -->
-    <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1.5rem; font-size: 0.85rem;">
-        <div style="font-weight: 600; color: var(--primary-accent); margin-bottom: 0.25rem;">
-            <i class="fa-solid fa-key"></i> Default Administrator Credentials:
-        </div>
-        <div style="color: var(--text-muted); display: flex; flex-direction: column; gap: 0.2rem;">
-            <span>Email: <code style="color: var(--text-primary); background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px;">admin@dailylife.ai</code></span>
-            <span>Password: <code style="color: var(--text-primary); background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px;">admin123</code></span>
-        </div>
-    </div>
-
     <form method="POST" action="{{ url_for('admin_login') }}" novalidate>
         <!-- Email Input -->
         <div class="form-group">
@@ -34,8 +23,8 @@
                     id="email" 
                     name="email" 
                     class="form-control" 
-                    placeholder="admin@dailylife.ai"
-                    value="{{ email or 'admin@dailylife.ai' }}" 
+                    placeholder="Admin email"
+                    value="{{ email or '' }}"
                     required 
                     autofocus
                 >
@@ -53,7 +42,6 @@
                     name="password" 
                     class="form-control" 
                     placeholder="Enter admin password" 
-                    value="admin123"
                     required
                 >
                 <button type="button" class="toggle-password" id="togglePasswordBtn" title="Show/Hide Password">

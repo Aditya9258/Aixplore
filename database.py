@@ -46,9 +46,22 @@ def init_db():
 
         # 4. Default admin account setup
         admin_email = os.environ.get('ADMIN_EMAIL', 'admin@dailylife.ai').strip().lower()
+        admin_password = os.environ.get('ADMIN_PASSWORD', 'admin123')
         admin_user = db.users.find_one({'email': admin_email})
         if not admin_user:
-            admin_password = os.environ.get('ADMIN_PASSWORD', 'admin123')
+            # Migrate the seeded default account when its configured email changes.
+            admin_user = db.users.find_one({'email': 'admin@dailylife.ai', 'is_admin': True})
+        if admin_user:
+            db.users.update_one(
+                {'_id': admin_user['_id']},
+                {'$set': {
+                    'name': 'System Administrator',
+                    'email': admin_email,
+                    'password': generate_password_hash(admin_password),
+                    'is_admin': True,
+                }}
+            )
+        else:
             db.users.insert_one({
                 'name': 'System Administrator',
                 'email': admin_email,
