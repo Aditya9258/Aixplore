@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Control Panel – AI DailyLife{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+
+    <!-- Top Admin Header -->
+    <div class="section-header" style="margin-bottom: 2rem;">
+        <div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem;">
+                <span class="status-pill explored" style="background: rgba(139, 92, 246, 0.2); color: var(--primary-accent); border: 1px solid var(--primary-accent);">
+                    <i class="fa-solid fa-shield-halved"></i> Administrator Mode
+                </span>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Database: <strong>MongoDB (ai_dailylife)</strong></span>
+            </div>
+            <h1 class="section-title">Administrator Command Center</h1>
+            <p class="section-subtitle">Real-time overview of registered MCA students, learning activities, quiz metrics, and sector analytics.</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-left"></i> Student Portal
+            </a>
+            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline-danger" title="Log Out Admin">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Platform Stats Cards -->
+    <div class="stats-overview" style="margin-bottom: 2.5rem;">
+        <!-- Stat 1: Registered Students -->
+        <div class="stat-card glass-panel">
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_students }}</h3>
+                <p>Registered Students</p>
+            </div>
+        </div>
+
+        <!-- Stat 2: Quizzes Taken -->
+        <div class="stat-card glass-panel">
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_quizzes }}</h3>
+                <p>Total Quizzes Taken</p>
+            </div>
+        </div>
+
+        <!-- Stat 3: Average Score -->
+        <div class="stat-card glass-panel">
+            <div class="stat-icon green">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ avg_score }} <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ 15</span></h3>
+                <p>Average Quiz Score</p>
+            </div>
+        </div>
+
+        <!-- Stat 4: Sectors Explored -->
+        <div class="stat-card glass-panel">
+            <div class="stat-icon yellow">
+                <i class="fa-solid fa-compass"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_explorations }}</h3>
+                <p>Sectors Explored</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registered Students Management Table -->
+    <div class="glass-panel" style="padding: 1.75rem; margin-bottom: 2.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h2 style="font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-user-graduate" style="color: var(--primary-accent);"></i> Registered Students
+                </h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Complete registry of students enrolled and their individual engagement metrics.</p>
+            </div>
+            <div>
+                <!-- Real-time Search Box -->
+                <div class="admin-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="studentSearchInput" placeholder="Search by name or email..." class="admin-search-input">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="admin-table" id="studentsTable">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Registered On</th>
+                        <th>Quizzes Taken</th>
+                        <th>Top Score</th>
+                        <th>Sectors Explored</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if students %}
+                        {% for s in students %}
+                        <tr class="student-row">
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div class="admin-avatar">
+                                        {{ s.name[:2]|upper }}
+                                    </div>
+                                    <div>
+                                        <div class="student-name" style="font-weight: 600; color: var(--text-primary);">{{ s.name }}</div>
+                                        <div class="student-email" style="font-size: 0.8rem; color: var(--text-muted);">{{ s.email }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="color: var(--text-muted); font-size: 0.85rem;">
+                                {% if s.created_at %}
+                                    {{ s.created_at.strftime('%b %d, %Y - %I:%M %p') if s.created_at.strftime else s.created_at }}
+                                {% else %}
+                                    Recent
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="admin-badge blue">
+                                    <i class="fa-solid fa-list-check"></i> {{ s.quiz_count }} attempts
+                                </span>
+                            </td>
+                            <td>
+                                {% if s.highest_score is not none %}
+                                    <span class="admin-badge green">
+                                        <i class="fa-solid fa-trophy"></i> {{ s.highest_score }} / {{ s.total_questions }}
+                                    </span>
+                                {% else %}
+                                    <span style="color: var(--text-dim); font-size: 0.85rem;">No quiz yet</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="admin-badge purple" title="{{ s.explored_list|join(', ') }}">
+                                    <i class="fa-solid fa-compass"></i> {{ s.explored_count }} / 6 Sectors
+                                </span>
+                            </td>
+                            <td style="text-align: right;">
+                                <form action="{{ url_for('admin_delete_user', user_id=s.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete student {{ s.name }}? This will permanently wipe their quiz history and records.');" style="display: inline;">
+                                    <button type="submit" class="admin-btn-delete" title="Delete Student">
+                                        <i class="fa-solid fa-trash-can"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+                                <i class="fa-solid fa-user-slash" style="font-size: 2rem; margin-bottom: 0.75rem; display: block; opacity: 0.5;"></i>
+                                No students registered yet. Students who register at <code>/signup</code> will appear here automatically.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Analytics Bottom Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+
+        <!-- Sector Popularity -->
+        <div class="glass-panel" style="padding: 1.75rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-chart-pie" style="color: var(--secondary-accent);"></i> Industry Exploration Popularity
+            </h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Number of students who have completed deep-dive modules in each domain.</p>
+
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                {% for sec in sector_stats %}
+                <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
+                        <span style="font-weight: 600;">{{ sec.name }}</span>
+                        <span style="color: var(--text-muted);">{{ sec.count }} students ({{ sec.percentage }}%)</span>
+                    </div>
+                    <div class="admin-progress-bar">
+                        <div class="admin-progress-fill" style="width: {{ sec.percentage }}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Recent Quiz Submissions -->
+        <div class="glass-panel" style="padding: 1.75rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-clock-rotate-left" style="color: #10B981;"></i> Recent Quiz Submissions
+            </h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">Live stream of latest quiz attempts evaluated by the engine.</p>
+
+            {% if recent_quizzes %}
+            <div class="table-responsive">
+                <table class="admin-table mini">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Score</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rq in recent_quizzes %}
+                        <tr>
+                            <td>
+                                <div style="font-weight: 600; font-size: 0.85rem;">{{ rq.user_name }}</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">{{ rq.user_email }}</div>
+                            </td>
+                            <td>
+                                <span class="admin-badge {% if rq.percentage >= 80 %}green{% elif rq.percentage >= 50 %}blue{% else %}yellow{% endif %}">
+                                    {{ rq.score }} / {{ rq.total_questions }} ({{ rq.percentage }}%)
+                                </span>
+                            </td>
+                            <td style="color: var(--text-dim); font-size: 0.8rem;">
+                                {% if rq.created_at %}
+                                    {{ rq.created_at.strftime('%d %b, %I:%M %p') if rq.created_at.strftime else rq.created_at }}
+                                {% else %}
+                                    Recent
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                <i class="fa-solid fa-inbox" style="font-size: 1.75rem; margin-bottom: 0.5rem; display: block; opacity: 0.5;"></i>
+                No quiz attempts recorded yet.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Live Student Search Filter
+    const searchInput = document.getElementById('studentSearchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            const rows = document.querySelectorAll('.student-row');
+            rows.forEach(row => {
+                const name = row.querySelector('.student-name')?.textContent.toLowerCase() || '';
+                const email = row.querySelector('.student-email')?.textContent.toLowerCase() || '';
+                if (name.includes(query) || email.includes(query)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    }
+</script>
+{% endblock %}

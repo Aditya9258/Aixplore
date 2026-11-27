@@ -1,0 +1,719 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Applications Explorer – AI DailyLife{% endblock %}
+
+{% block content %}
+<!-- Explorer Header -->
+<div class="section-header" style="margin-bottom: 1.5rem;">
+    <div>
+        <h1 class="section-title" style="font-size: 2.2rem;">AI Applications Explorer</h1>
+        <p class="section-subtitle">
+            A comprehensive reference guide on Artificial Intelligence applications across 6 major sectors, 
+            complete with technical comparisons and human-AI synergy workflows.
+        </p>
+    </div>
+</div>
+
+<!-- Industry Quick Navigation Pills -->
+<div class="industry-nav-bar">
+    <a href="#sector-education" class="industry-nav-btn"><i class="fa-solid fa-graduation-cap"></i> Education</a>
+    <a href="#sector-healthcare" class="industry-nav-btn"><i class="fa-solid fa-hospital"></i> Healthcare</a>
+    <a href="#sector-banking" class="industry-nav-btn"><i class="fa-solid fa-building-columns"></i> Banking</a>
+    <a href="#sector-transportation" class="industry-nav-btn"><i class="fa-solid fa-car"></i> Transportation</a>
+    <a href="#sector-entertainment" class="industry-nav-btn"><i class="fa-solid fa-film"></i> Entertainment</a>
+    <a href="#sector-software" class="industry-nav-btn"><i class="fa-solid fa-code"></i> Software Development</a>
+    <a href="#comparison-section" class="industry-nav-btn" style="border-color: rgba(59, 130, 246, 0.5);"><i class="fa-solid fa-table-columns"></i> Comparison</a>
+    <a href="#collaboration-section" class="industry-nav-btn" style="border-color: rgba(139, 92, 246, 0.5);"><i class="fa-solid fa-handshake"></i> Human + AI</a>
+</div>
+
+<!-- ==========================================================
+     INDUSTRY 1: EDUCATION
+========================================================== -->
+<section id="sector-education" class="industry-detail-block" data-industry-name="Education">
+    <div class="industry-header-card glass-panel">
+        <div class="industry-title-area">
+            <div class="industry-header-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h2>1. Artificial Intelligence in Education</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Empowering personalized learning pathways, 24/7 intelligent tutoring, and automated assessment.</p>
+            </div>
+        </div>
+        <button class="btn btn-sm btn-outline-primary mark-explored-btn" data-industry="Education">
+            <i class="fa-solid fa-circle-check"></i> 
+            <span class="btn-text">{% if 'Education' in explored_set %}Explored ✓{% else %}Mark as Explored{% endif %}</span>
+        </button>
+    </div>
+
+    <div class="industry-subsections-grid">
+        <!-- 1. What is AI in this industry? -->
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-circle-info"></i> 1. What is AI in Education?</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                AI in education refers to the deployment of machine learning algorithms, natural language processing (NLP), 
+                and knowledge-graph architectures to create student-centric, adaptive environments that adjust content difficulty, 
+                delivery speed, and remedial assistance based on individual student performance.
+            </p>
+        </div>
+
+        <!-- 2. Real-World Applications -->
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-rocket"></i> 2. Real-World Applications</h4>
+            <ul>
+                <li><strong>AI-Powered Personalized Learning:</strong> Customizes curriculum tracks dynamically to suit learner mastery speeds.</li>
+                <li><strong>AI Tutors & Pedagogical Chatbots:</strong> Delivers instant 24/7 answers, concept breakdowns, and step-by-step problem resolution.</li>
+                <li><strong>Automatic Grading & Assessment:</strong> Evaluates objective quizzes and analyzes essay coherence using NLP.</li>
+                <li><strong>Student Performance Prediction:</strong> Early warning analytics to identify students requiring intervention before exams.</li>
+            </ul>
+        </div>
+
+        <!-- 3. Practical Examples -->
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-laptop-code"></i> 3. Practical Examples</h4>
+            <ul>
+                <li><strong>Duolingo's Birdbrain System:</strong> Uses ML to calculate the probability of a user getting a question right and calibrates exercise difficulty.</li>
+                <li><strong>Khan Academy (Khanmigo):</strong> An interactive AI tutor powered by LLMs that guides students through math and coding exercises without simply revealing answers.</li>
+                <li><strong>Turnitin & Gradescope:</strong> Computer vision and NLP for grouping similar student handwritten answers and automating partial credit grading.</li>
+            </ul>
+        </div>
+
+        <!-- 4. Benefits -->
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-chart-line"></i> 4. Benefits of AI</h4>
+            <ul>
+                <li><strong>Universal Accessibility:</strong> Enables quality one-on-one tutoring for students regardless of geographical or financial barriers.</li>
+                <li><strong>Time Reallocation:</strong> Frees teachers from hundreds of grading hours so they can focus on mentorship and emotional support.</li>
+                <li><strong>Continuous Feedback Loops:</strong> Students identify conceptual gaps immediately instead of waiting weeks for test papers.</li>
+            </ul>
+        </div>
+
+        <!-- 5. Limitations & Challenges -->
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-triangle-exclamation"></i> 5. Limitations & Challenges</h4>
+            <ul>
+                <li><strong>AI Hallucinations:</strong> Generative models can confidently output incorrect factual statements or invalid mathematical proofs.</li>
+                <li><strong>Digital Divide:</strong> Disparities in high-speed internet and computing device access create educational inequality.</li>
+                <li><strong>Plagiarism & Academic Integrity:</strong> Over-reliance on generative AI tools for writing essays and assignments.</li>
+            </ul>
+        </div>
+
+        <!-- 6. Human + AI Collaboration -->
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-handshake"></i> 6. Human + AI Collaboration</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                AI serves as an assistant teacher handling diagnostic drill-sheets and basic concept explanations, while human professors 
+                provide empathy, inspire critical debate, mentor character, and supervise educational outcomes.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================
+     INDUSTRY 2: HEALTHCARE
+========================================================== -->
+<section id="sector-healthcare" class="industry-detail-block" data-industry-name="Healthcare">
+    <div class="industry-header-card glass-panel">
+        <div class="industry-title-area">
+            <div class="industry-header-icon" style="background: linear-gradient(135deg, #EC4899, #8B5CF6);">
+                <i class="fa-solid fa-hospital"></i>
+            </div>
+            <div>
+                <h2>2. Artificial Intelligence in Healthcare</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Accelerating medical diagnosis, drug discovery, genomic analysis, and patient vitals monitoring.</p>
+            </div>
+        </div>
+        <button class="btn btn-sm btn-outline-primary mark-explored-btn" data-industry="Healthcare">
+            <i class="fa-solid fa-circle-check"></i> 
+            <span class="btn-text">{% if 'Healthcare' in explored_set %}Explored ✓{% else %}Mark as Explored{% endif %}</span>
+        </button>
+    </div>
+
+    <div class="industry-subsections-grid">
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-circle-info"></i> 1. What is AI in Healthcare?</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                The application of computer vision (Convolutional Neural Networks), deep learning, and predictive models 
+                on clinical records, genetic markers, and biometric sensor streams to assist healthcare practitioners in clinical decisions.
+            </p>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-rocket"></i> 2. Real-World Applications</h4>
+            <ul>
+                <li><strong>Medical Image Analysis:</strong> Detecting micro-calcifications, lung nodules, and retinal lesions in CT, MRI, and X-ray scans.</li>
+                <li><strong>AI-Assisted Diagnostics:</strong> Cross-referencing patient symptom histories with global medical literature.</li>
+                <li><strong>Patient Vitals Monitoring:</strong> Wearable sensors running anomaly detection for early identification of sepsis or cardiac arrhythmias.</li>
+                <li><strong>Drug Discovery:</strong> Simulating molecular docking and protein folding in hours rather than decades of lab experiments.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-laptop-code"></i> 3. Practical Examples</h4>
+            <ul>
+                <li><strong>AlphaFold by DeepMind:</strong> Predicts 3D protein structures with atomic accuracy, revolutionizing biology research.</li>
+                <li><strong>Aidoc & Zebra Medical:</strong> Real-time radiology triage detecting intracranial hemorrhages directly on hospital PACS systems.</li>
+                <li><strong>Apple Health / ECG AI:</strong> Continuously monitors photoplethysmography (PPG) sensors to alert users of potential Atrial Fibrillation.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-chart-line"></i> 4. Benefits of AI</h4>
+            <ul>
+                <li><strong>High Diagnostic Precision:</strong> Reduces human fatigue errors during long radiologist shifts.</li>
+                <li><strong>Early Disease Detection:</strong> Identifies oncology and cardiovascular abnormalities at Stage 1 rather than Stage 4.</li>
+                <li><strong>Accelerated Therapeutic R&D:</strong> Lowers the multi-billion dollar cost of bringing life-saving drugs to clinical trials.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-triangle-exclamation"></i> 5. Limitations & Challenges</h4>
+            <ul>
+                <li><strong>Black-Box Interpretability:</strong> Doctors need explainable clinical reasoning before performing invasive procedures.</li>
+                <li><strong>Patient Data Privacy (HIPAA/GDPR):</strong> Stringent regulatory barriers surrounding electronic health records.</li>
+                <li><strong>Training Bias:</strong> Models trained primarily on specific demographic groups may show lower accuracy on underrepresented populations.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-handshake"></i> 6. Human + AI Collaboration</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                AI acts as a "second pair of eyes" flagging suspicious scan regions, while licensed physicians, surgeons, and nurses 
+                exercise diagnostic authority, bedside empathy, and ethical accountability for patient treatment plans.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================
+     INDUSTRY 3: BANKING & FINANCE
+========================================================== -->
+<section id="sector-banking" class="industry-detail-block" data-industry-name="Banking">
+    <div class="industry-header-card glass-panel">
+        <div class="industry-title-area">
+            <div class="industry-header-icon" style="background: linear-gradient(135deg, #10B981, #3B82F6);">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div>
+                <h2>3. Artificial Intelligence in Banking & Finance</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Safeguarding millions of electronic transactions, evaluating risk, and delivering personalized wealth planning.</p>
+            </div>
+        </div>
+        <button class="btn btn-sm btn-outline-primary mark-explored-btn" data-industry="Banking">
+            <i class="fa-solid fa-circle-check"></i> 
+            <span class="btn-text">{% if 'Banking' in explored_set %}Explored ✓{% else %}Mark as Explored{% endif %}</span>
+        </button>
+    </div>
+
+    <div class="industry-subsections-grid">
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-circle-info"></i> 1. What is AI in Banking?</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Employing supervised learning, graph neural networks, and anomaly detection algorithms across billions 
+                of financial ledger events in real-time (sub-50 milliseconds) to prevent fraud, calculate credit default likelihood, 
+                and automate portfolio balancing.
+            </p>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-rocket"></i> 2. Real-World Applications</h4>
+            <ul>
+                <li><strong>Real-Time Fraud Detection:</strong> Instant classification of card payments to block unauthorized transactions before authorization.</li>
+                <li><strong>Credit Risk Assessment:</strong> Machine learning scorecards evaluating alternate non-traditional behavioral data for loan qualification.</li>
+                <li><strong>AI Customer Support (Virtual Assistants):</strong> Conversational AI for balance inquiries, dispute filings, and wire transfers.</li>
+                <li><strong>Anti-Money Laundering (AML):</strong> Graph analytics tracing multi-account shell company transfer trails.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-laptop-code"></i> 3. Practical Examples</h4>
+            <ul>
+                <li><strong>Mastercard Decision Intelligence:</strong> Evaluates transactional telemetry (device ID, location, biometric typing speed) to stop cyber-theft.</li>
+                <li><strong>JPMorgan Chase COiN (Contract Intelligence):</strong> Automates document parsing of complex commercial loan contracts in seconds.</li>
+                <li><strong>Erica by Bank of America:</strong> Virtual financial assistant handling hundreds of millions of client queries annually.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-chart-line"></i> 4. Benefits of AI</h4>
+            <ul>
+                <li><strong>Sub-Second Threat Neutralization:</strong> Blocks cyber-attacks and card skimming before funds leave client accounts.</li>
+                <li><strong>Financial Inclusion:</strong> Provides credit access to unbanked individuals based on utility and mobile payment histories.</li>
+                <li><strong>Zero-Wait Customer Care:</strong> Instant answers for everyday banking operations without holding on call centers.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-triangle-exclamation"></i> 5. Limitations & Challenges</h4>
+            <ul>
+                <li><strong>Algorithmic Discrimination:</strong> Ensuring credit scoring models do not perpetuate historical socio-economic bias.</li>
+                <li><strong>Regulatory Compliance (Fair Lending Laws):</strong> Financial institutions must provide legally explainable adverse action notices.</li>
+                <li><strong>Adversarial Attacks:</strong> Fraudsters continually evolve synthetic identity theft methods to trick ML classifiers.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-handshake"></i> 6. Human + AI Collaboration</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                AI algorithms filter millions of benign transactions and flag anomalous spikes; human risk analysts review suspicious edge cases, 
+                conduct compliance investigations, and make final lending decisions on complex business applications.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================
+     INDUSTRY 4: TRANSPORTATION
+========================================================== -->
+<section id="sector-transportation" class="industry-detail-block" data-industry-name="Transportation">
+    <div class="industry-header-card glass-panel">
+        <div class="industry-title-area">
+            <div class="industry-header-icon" style="background: linear-gradient(135deg, #F59E0B, #EF4444);">
+                <i class="fa-solid fa-car"></i>
+            </div>
+            <div>
+                <h2>4. Artificial Intelligence in Transportation</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Powering autonomous vehicles, intelligent municipal traffic systems, and dynamic delivery routing.</p>
+            </div>
+        </div>
+        <button class="btn btn-sm btn-outline-primary mark-explored-btn" data-industry="Transportation">
+            <i class="fa-solid fa-circle-check"></i> 
+            <span class="btn-text">{% if 'Transportation' in explored_set %}Explored ✓{% else %}Mark as Explored{% endif %}</span>
+        </button>
+    </div>
+
+    <div class="industry-subsections-grid">
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-circle-info"></i> 1. What is AI in Transportation?</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Sensor fusion (LiDAR, Radar, Cameras), computer vision object tracking, reinforcement learning, and spatial-temporal graph models 
+                enabling machines to perceive road surroundings, navigate dynamic city streets, and optimize traffic throughput.
+            </p>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-rocket"></i> 2. Real-World Applications</h4>
+            <ul>
+                <li><strong>Self-Driving Vehicles (AD/ADAS):</strong> Real-time lane centering, pedestrian avoidance, sign interpretation, and auto-braking.</li>
+                <li><strong>Predictive Traffic Management:</strong> Smart traffic light cycles that dynamically adjust to real-time junction congestion.</li>
+                <li><strong>Route Optimization:</strong> Multi-stop parcel dispatch algorithms factoring in weather, accidents, and elevation.</li>
+                <li><strong>Predictive Vehicle Maintenance:</strong> Telematics sensors predicting component fatigue before catastrophic mechanical breakdown.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-laptop-code"></i> 3. Practical Examples</h4>
+            <ul>
+                <li><strong>Waymo One Robotaxi:</strong> Fully autonomous commercial ride-hailing operating without safety drivers in major cities.</li>
+                <li><strong>Tesla Full Self-Driving (FSD):</strong> End-to-end neural networks translating raw video streams directly into steering and acceleration controls.</li>
+                <li><strong>Google Maps Traffic Prediction:</strong> Uses historical traffic patterns and aggregate Android device telemetry via DeepMind GNNs.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-chart-line"></i> 4. Benefits of AI</h4>
+            <ul>
+                <li><strong>Accident Reduction:</strong> Eliminates human driving hazards such as texting, drunk driving, drowsy driving, and speeding.</li>
+                <li><strong>Fuel & Carbon Efficiency:</strong> Smooth acceleration curves and optimal routing lower fleet emissions substantially.</li>
+                <li><strong>Urban Congestion Relief:</strong> Synchronized traffic lights prevent urban gridlock and reduce commuter transit times.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-triangle-exclamation"></i> 5. Limitations & Challenges</h4>
+            <ul>
+                <li><strong>Extreme Weather Occlusion:</strong> Heavy blizzard snow, intense fog, and blinding rain degrade camera and optical sensor inputs.</li>
+                <li><strong>Edge Cases (Trolley Problem):</strong> Unpredictable scenarios like erratic road debris, jaywalkers, and ambiguous construction hand-signals.</li>
+                <li><strong>Liability & Regulation:</strong> Establishing legal accountability between manufacturers, software vendors, and vehicle owners.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-handshake"></i> 6. Human + AI Collaboration</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Autonomous vehicles handle tedious highway cruising and lane keeping while drivers maintain alert readiness; remote human operators 
+                provide navigational guidance when autonomous delivery robots or robotaxis encounter blocked roads or unprecedented detours.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================
+     INDUSTRY 5: ENTERTAINMENT & MEDIA
+========================================================== -->
+<section id="sector-entertainment" class="industry-detail-block" data-industry-name="Entertainment">
+    <div class="industry-header-card glass-panel">
+        <div class="industry-title-area">
+            <div class="industry-header-icon" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">
+                <i class="fa-solid fa-film"></i>
+            </div>
+            <div>
+                <h2>5. Artificial Intelligence in Entertainment & Media</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Curating hyper-personalized streaming feeds, generative audio/video, and smart NPC behavior in gaming.</p>
+            </div>
+        </div>
+        <button class="btn btn-sm btn-outline-primary mark-explored-btn" data-industry="Entertainment">
+            <i class="fa-solid fa-circle-check"></i> 
+            <span class="btn-text">{% if 'Entertainment' in explored_set %}Explored ✓{% else %}Mark as Explored{% endif %}</span>
+        </button>
+    </div>
+
+    <div class="industry-subsections-grid">
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-circle-info"></i> 1. What is AI in Entertainment?</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Collaborative filtering matrix factorization, deep reinforcement learning, generative diffusion architectures, 
+                and audio spectral analysis used to predict user tastes, generate virtual assets, and synthesize immersive virtual realities.
+            </p>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-rocket"></i> 2. Real-World Applications</h4>
+            <ul>
+                <li><strong>Movie & Video Recommendations:</strong> Dynamically generating personalized home screens based on viewing history and watch completion rates.</li>
+                <li><strong>Music Discovery:</strong> Deep acoustic feature modeling matching songs by tempo, harmonic key, mood, and rhythm patterns.</li>
+                <li><strong>AI-Generated Content:</strong> Synthesizing photorealistic backgrounds, automated translation dubbing, and video upscaling.</li>
+                <li><strong>Game Intelligence:</strong> Non-Player Characters (NPCs) that adapt tactics dynamically to counter human player combat styles.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-laptop-code"></i> 3. Practical Examples</h4>
+            <ul>
+                <li><strong>Netflix Recommendation Engine:</strong> Personalized artwork thumbnails for the exact same movie tailored to individual viewer habits.</li>
+                <li><strong>Spotify Discover Weekly:</strong> Blends collaborative filtering, acoustic analysis, and NLP web crawlers to introduce emerging artists.</li>
+                <li><strong>DLSS by NVIDIA:</strong> Deep Learning Super Sampling uses neural networks to boost gaming frame rates and upscale resolutions.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-chart-line"></i> 4. Benefits of AI</h4>
+            <ul>
+                <li><strong>High Engagement & Retention:</strong> Connects audiences with niche content they love from catalogs containing millions of titles.</li>
+                <li><strong>Production Democratization:</strong> Independent creators can produce CGI visual effects previously reserved for hundred-million-dollar studios.</li>
+                <li><strong>Dynamic Storytelling:</strong> Games and interactive media that adapt narrative arcs to player psychological choices.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-triangle-exclamation"></i> 5. Limitations & Challenges</h4>
+            <ul>
+                <li><strong>Echo Chambers & Filter Bubbles:</strong> Recommendation loops that narrow user exposure to diverse content genres.</li>
+                <li><strong>Copyright & Intellectual Property:</strong> Legal battles surrounding whether training generative models on artist portfolios infringes copyright.</li>
+                <li><strong>Deepfakes & Voice Cloning:</strong> Unauthorized digital doubles of actors and musicians misleading audiences.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-handshake"></i> 6. Human + AI Collaboration</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                AI algorithms suggest musical chords, video edit cuts, and color-grading presets, while human directors, screenwriters, 
+                and composers infuse genuine human emotion, philosophical depth, and cultural resonance into art.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================
+     INDUSTRY 6: SOFTWARE DEVELOPMENT
+========================================================== -->
+<section id="sector-software" class="industry-detail-block" data-industry-name="Software Development">
+    <div class="industry-header-card glass-panel">
+        <div class="industry-title-area">
+            <div class="industry-header-icon" style="background: linear-gradient(135deg, #3B82F6, #10B981);">
+                <i class="fa-solid fa-code"></i>
+            </div>
+            <div>
+                <h2>6. Artificial Intelligence in Software Development</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Empowering engineers with autocomplete coding assistants, automated test generation, and bug remediation.</p>
+            </div>
+        </div>
+        <button class="btn btn-sm btn-outline-primary mark-explored-btn" data-industry="Software Development">
+            <i class="fa-solid fa-circle-check"></i> 
+            <span class="btn-text">{% if 'Software Development' in explored_set %}Explored ✓{% else %}Mark as Explored{% endif %}</span>
+        </button>
+    </div>
+
+    <div class="industry-subsections-grid">
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-circle-info"></i> 1. What is AI in Software Development?</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Large Language Models trained on billions of lines of syntax trees, source code, and version control commits 
+                that understand programming syntax, semantics, and API design to aid developers across the software engineering lifecycle.
+            </p>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-rocket"></i> 2. Real-World Applications</h4>
+            <ul>
+                <li><strong>AI Code Assistants:</strong> Inline autocompletion predicting functions, classes, and logic blocks from natural language comments.</li>
+                <li><strong>Automated Test Suite Synthesis:</strong> Automatically writing unit, integration, and fuzz tests covering edge cases.</li>
+                <li><strong>Static Code Analysis & Bug Detection:</strong> Detecting SQL injections, buffer overflows, and memory leaks before deployment.</li>
+                <li><strong>Documentation & Refactoring:</strong> Converting legacy COBOL or Java codebases into modern microservices with full documentation.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-laptop-code"></i> 3. Practical Examples</h4>
+            <ul>
+                <li><strong>GitHub Copilot:</strong> Pair programmer plugin generating boilerplate, regex patterns, and algorithms right inside IDEs.</li>
+                <li><strong>Snyk DeepCode:</strong> AI-powered static application security testing (SAST) pinpointing vulnerable packages.</li>
+                <li><strong>Google Antigravity & Gemini CLI:</strong> Intelligent full-stack development agents orchestrating builds, fixes, and tests autonomously.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-chart-line"></i> 4. Benefits of AI</h4>
+            <ul>
+                <li><strong>50%+ Faster Velocity:</strong> Eliminates mundane boilerplate writing, allowing engineers to focus on system architecture.</li>
+                <li><strong>Lower Barrier to Entry:</strong> Enables beginner MCA students to quickly prototype ideas and grasp complex algorithmic design.</li>
+                <li><strong>Cleaner Code Quality:</strong> Consistent enforcement of PEP 8 style guides, security hygiene, and error handling patterns.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-triangle-exclamation"></i> 5. Limitations & Challenges</h4>
+            <ul>
+                <li><strong>Subtle Logic Bugs:</strong> Generated code may compile cleanly yet produce incorrect results or unhandled boundary exceptions.</li>
+                <li><strong>Security Hallucinations:</strong> Recommending obsolete or non-existent package dependencies (Package hallucination risk).</li>
+                <li><strong>Over-Reliance:</strong> Junior developers relying on AI code without understanding underlying computer science principles.</li>
+            </ul>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-handshake"></i> 6. Human + AI Collaboration</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                The software developer acts as the system architect and code reviewer. The AI writes initial drafts, generates unit tests, 
+                and drafts documentation, while the human developer validates business logic, security constraints, and production deployment readiness.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================
+     SECTION 5: TRADITIONAL VS AUTOMATION VS AI COMPARISON
+========================================================== -->
+<section id="comparison-section" class="comparison-section">
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">Traditional Software vs Automation vs Artificial Intelligence</h2>
+            <p class="section-subtitle">A comparative analysis of computing paradigms for Computer Application students.</p>
+        </div>
+    </div>
+
+    <!-- Comparative High-Level Cards -->
+    <div class="comparison-grid">
+        <div class="comparison-card glass-panel">
+            <span class="comp-badge trad"><i class="fa-solid fa-code"></i> Traditional Software</span>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Rule-Based Systems</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+                Built on deterministic <code>if-then-else</code> conditional logic strictly defined by human programmers.
+            </p>
+            <ul style="font-size: 0.88rem; color: var(--text-muted); padding-left: 1rem;">
+                <li>Works only on predefined rules and explicit instructions.</li>
+                <li>Does not independently learn from incoming data.</li>
+                <li>Fails or throws exceptions when encountering unexpected scenarios.</li>
+            </ul>
+        </div>
+
+        <div class="comparison-card glass-panel">
+            <span class="comp-badge auto"><i class="fa-solid fa-gears"></i> Automation</span>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Workflow Execution</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+                Executes repetitive sequences and batch scripts across software interfaces to save human labor.
+            </p>
+            <ul style="font-size: 0.88rem; color: var(--text-muted); padding-left: 1rem;">
+                <li>Performs repetitive, structured workflows automatically.</li>
+                <li>Strictly adheres to step-by-step robotic scripts (RPA, cron).</li>
+                <li>Reduces manual human fatigue in high-volume mechanical tasks.</li>
+            </ul>
+        </div>
+
+        <div class="comparison-card glass-panel highlight">
+            <span class="comp-badge ai"><i class="fa-solid fa-brain"></i> Artificial Intelligence</span>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Data-Driven Intelligence</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+                Extracts hidden mathematical features, patterns, and weights from large-scale data samples.
+            </p>
+            <ul style="font-size: 0.88rem; color: var(--text-muted); padding-left: 1rem;">
+                <li>Uses statistical models and neural networks to recognize complex patterns.</li>
+                <li>Can generate probabilistic predictions, forecasts, and creative content.</li>
+                <li>Adapts and improves performance over time using learning and feedback loops.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Comparative Table -->
+    <div class="table-responsive glass-panel">
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Feature / Dimension</th>
+                    <th>Traditional Software</th>
+                    <th>Automation</th>
+                    <th>Artificial Intelligence (AI)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="feature-title">Core Operating Principle</td>
+                    <td>Explicit hardcoded algorithms & rules written by developers.</td>
+                    <td>Programmed workflow sequences triggered by schedules or events.</td>
+                    <td>Probabilistic machine learning models trained on data.</td>
+                </tr>
+                <tr>
+                    <td class="feature-title">Adaptability to New Data</td>
+                    <td>Zero. Requires manual code update and redeployment.</td>
+                    <td>Zero. Breaks if UI button or file format changes slightly.</td>
+                    <td>High. Can generalize from patterns and update model weights.</td>
+                </tr>
+                <tr>
+                    <td class="feature-title">Handling Ambiguity</td>
+                    <td>Crashes or outputs "Invalid Input" on unfamiliar inputs.</td>
+                    <td>Terminates workflow and alerts human administrator.</td>
+                    <td>Produces best-estimate probabilistic inference with confidence score.</td>
+                </tr>
+                <tr>
+                    <td class="feature-title">Banking Example</td>
+                    <td>Static database query checking if balance is greater than zero.</td>
+                    <td>Automated monthly batch generation of account statement PDFs.</td>
+                    <td>Real-time neural network flagging abnormal credit card fraud patterns.</td>
+                </tr>
+                <tr>
+                    <td class="feature-title">Healthcare Example</td>
+                    <td>Relational database storing patient appointment dates and bills.</td>
+                    <td>Automated SMS reminders sent 24 hours before a doctor's visit.</td>
+                    <td>Deep learning CNN detecting malignant tumor pixels in MRI brain scans.</td>
+                </tr>
+                <tr>
+                    <td class="feature-title">Education Example</td>
+                    <td>Multiple-choice grading script checking <code>if student == answer</code>.</td>
+                    <td>Script automatically emailing report card emails to parent addresses.</td>
+                    <td>Adaptive AI tutor dynamically adjusting math problem difficulty to learner speed.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ==========================================================
+     SECTION 6: HUMAN + AI COLLABORATION
+========================================================== -->
+<section id="collaboration-section" class="collaboration-section glass-panel">
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">Human + AI Collaboration (The Human-in-the-Loop)</h2>
+            <p class="section-subtitle">
+                Artificial Intelligence is an amplifier of human capability, not an autonomous replacement. 
+                Discover how humans and machines work together in modern industry.
+            </p>
+        </div>
+    </div>
+
+    <!-- 5-Step Visual Workflow -->
+    <div class="workflow-container">
+        <!-- Step 1 -->
+        <div class="workflow-step">
+            <div class="step-number">1</div>
+            <div class="step-icon"><i class="fa-solid fa-user-pen"></i></div>
+            <div class="step-title">Human Input</div>
+            <div class="step-desc">Human defines the goal, problem statement, parameters, and ethical context.</div>
+        </div>
+
+        <div class="workflow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+        <!-- Step 2 -->
+        <div class="workflow-step">
+            <div class="step-number">2</div>
+            <div class="step-icon"><i class="fa-solid fa-microchip"></i></div>
+            <div class="step-title">AI Processing</div>
+            <div class="step-desc">AI scans terabytes of data, identifies correlations, and computes probability weights.</div>
+        </div>
+
+        <div class="workflow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+        <!-- Step 3 -->
+        <div class="workflow-step">
+            <div class="step-number">3</div>
+            <div class="step-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <div class="step-title">AI Suggestions</div>
+            <div class="step-desc">AI generates code drafts, clinical insights, fraud alerts, or route alternatives.</div>
+        </div>
+
+        <div class="workflow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+        <!-- Step 4 -->
+        <div class="workflow-step">
+            <div class="step-number">4</div>
+            <div class="step-icon"><i class="fa-solid fa-user-check"></i></div>
+            <div class="step-title">Human Review</div>
+            <div class="step-desc">Human professional verifies accuracy, filters hallucinations, and evaluates fairness.</div>
+        </div>
+
+        <div class="workflow-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+
+        <!-- Step 5 -->
+        <div class="workflow-step">
+            <div class="step-number">5</div>
+            <div class="step-icon"><i class="fa-solid fa-gavel"></i></div>
+            <div class="step-title">Final Decision</div>
+            <div class="step-desc">Human takes legal and moral responsibility for final action and implementation.</div>
+        </div>
+    </div>
+
+    <!-- Core Collaboration Principles -->
+    <div class="industry-subsections-grid" style="margin-top: 2rem;">
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-bolt"></i> Speed Meets Judgment</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                AI provides rapid computation, processing millions of data points in milliseconds. 
+                Humans provide critical contextual judgment, moral conscience, empathy, and creative direction.
+            </p>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-shield-halved"></i> Responsible AI Usage</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Critical decisions in medicine, criminal justice, loan underwriting, and employment must never be fully automated. 
+                Accountability, fairness, privacy, and explainability must be maintained by qualified human stewards.
+            </p>
+        </div>
+
+        <div class="subsection-card glass-panel">
+            <h4><i class="fa-solid fa-arrows-rotate"></i> Continuous Active Learning</h4>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+                When human experts correct AI errors, those corrections can be used as supervised feedback 
+                (Reinforcement Learning from Human Feedback - RLHF) to make the model safer and more reliable.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Handle interactive "Mark as Explored" buttons
+    document.querySelectorAll('.mark-explored-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const industry = btn.getAttribute('data-industry');
+            const span = btn.querySelector('.btn-text');
+            
+            try {
+                const response = await fetch('/api/mark-explored', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ industry_name: industry })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    span.textContent = 'Explored ✓';
+                    btn.classList.remove('btn-outline-primary');
+                    btn.classList.add('btn-secondary');
+                }
+            } catch (err) {
+                console.error('Error marking industry as explored:', err);
+            }
+        });
+    });
+</script>
+{% endblock %}

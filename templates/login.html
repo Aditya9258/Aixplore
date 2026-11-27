@@ -1,0 +1,273 @@
+{% extends 'base.html' %}
+
+{% block title %}DailyLife – Login{% endblock %}
+
+{% block navbar %}
+<!-- Image 1 Style Top Header -->
+<header class="auth-topbar">
+    <div class="auth-topbar-inner">
+        <a href="{{ url_for('login') }}" class="auth-brand-logo">
+            <div class="brand-check-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <span class="brand-name">DailyLife</span>
+        </a>
+
+        <div class="auth-top-switch">
+            Don't have an account? <a href="{{ url_for('signup') }}" class="auth-link-highlight">Create one here &rarr;</a>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block chat_widget %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-split-layout">
+
+    <!-- Left Column: Marketing / Hero Features -->
+    <div class="auth-left-hero">
+        <div class="auth-left-content">
+            <h1 class="auth-hero-title">
+                Manage Your Life<br>
+                <span class="gradient-text-hero">Smarter &amp; Easier</span>
+            </h1>
+            <p class="auth-hero-desc">
+                Stay organized, boost productivity and achieve your goals with DailyLife.
+            </p>
+
+            <!-- 3 Key Features -->
+            <div class="auth-feature-list">
+                <!-- Feature 1: Be Productive -->
+                <div class="auth-feature-item">
+                    <div class="feature-icon-circle blue">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Be Productive</h3>
+                        <p>Get more done, every day</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Stay Organized -->
+                <div class="auth-feature-item">
+                    <div class="feature-icon-circle purple">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Stay Organized</h3>
+                        <p>Plan, track and never forget</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Reach Your Goals -->
+                <div class="auth-feature-item">
+                    <div class="feature-icon-circle cyan">
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </div>
+                    <div class="feature-text">
+                        <h3>Reach Your Goals</h3>
+                        <p>Turn plans into achievements</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom 3D Calendar & Clock Illustration -->
+            <div class="auth-3d-illustration" aria-hidden="true">
+                <svg viewBox="0 0 420 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="illustration-svg">
+                    <defs>
+                        <!-- Gradients -->
+                        <linearGradient id="calBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E2E8F0" />
+                            <stop offset="100%" stop-color="#93C5FD" />
+                        </linearGradient>
+                        <linearGradient id="calBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1E3A8A" />
+                            <stop offset="100%" stop-color="#172554" />
+                        </linearGradient>
+                        <linearGradient id="clockFace" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#EFF6FF" />
+                            <stop offset="100%" stop-color="#BFDBFE" />
+                        </linearGradient>
+                        <linearGradient id="clockRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3B82F6" />
+                            <stop offset="100%" stop-color="#1D4ED8" />
+                        </linearGradient>
+                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2563EB" />
+                            <stop offset="100%" stop-color="#1E3A8A" />
+                        </linearGradient>
+                        <filter id="glowShadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1D4ED8" flood-opacity="0.4" />
+                        </filter>
+                    </defs>
+
+                    <!-- Background Soft Leaves / Shapes -->
+                    <path d="M70 240 C50 180 80 140 100 130 C120 160 110 210 70 240 Z" fill="url(#leafGrad)" opacity="0.6" />
+                    <path d="M280 250 C310 190 280 150 260 140 C240 170 250 220 280 250 Z" fill="url(#leafGrad)" opacity="0.6" />
+                    <path d="M300 240 C340 180 320 130 300 120 C280 150 290 200 300 240 Z" fill="url(#leafGrad)" opacity="0.4" />
+
+                    <!-- Base Platform Curve -->
+                    <ellipse cx="200" cy="255" rx="180" ry="25" fill="#0C142E" opacity="0.8" />
+
+                    <!-- Calendar Body (Tilted 3D Isometric View) -->
+                    <g filter="url(#glowShadow)">
+                        <!-- Calendar Back Spine -->
+                        <polygon points="120,70 245,60 255,215 125,230" fill="url(#calBack)" />
+                        <!-- Calendar Front Sheet -->
+                        <polygon points="105,75 235,65 245,225 110,238" fill="url(#calBg)" />
+                    </g>
+
+                    <!-- Calendar Spiral Rings -->
+                    <g fill="#94A3B8">
+                        <rect x="122" y="58" width="8" height="22" rx="4" transform="rotate(-5 122 58)" fill="#64748B" />
+                        <rect x="152" y="55" width="8" height="22" rx="4" transform="rotate(-5 152 55)" fill="#64748B" />
+                        <rect x="182" y="52" width="8" height="22" rx="4" transform="rotate(-5 182 52)" fill="#64748B" />
+                        <rect x="212" y="49" width="8" height="22" rx="4" transform="rotate(-5 212 49)" fill="#64748B" />
+                    </g>
+
+                    <!-- Checkboxes and Lines on Calendar -->
+                    <g transform="translate(130, 95)">
+                        <!-- Task 1: Checked -->
+                        <rect x="0" y="0" width="22" height="20" rx="5" fill="#3B82F6" />
+                        <path d="M6 10 L10 14 L17 6" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="30" y="6" width="60" height="7" rx="3.5" fill="#93C5FD" opacity="0.8" />
+
+                        <!-- Task 2: Checked -->
+                        <rect x="2" y="32" width="22" height="20" rx="5" fill="#3B82F6" />
+                        <path d="M8 42 L12 46 L19 38" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="32" y="38" width="55" height="7" rx="3.5" fill="#93C5FD" opacity="0.8" />
+
+                        <!-- Task 3: Checked -->
+                        <rect x="4" y="64" width="22" height="20" rx="5" fill="#3B82F6" />
+                        <path d="M10 74 L14 78 L21 70" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="34" y="70" width="48" height="7" rx="3.5" fill="#93C5FD" opacity="0.8" />
+                    </g>
+
+                    <!-- 3D Standing Clock in Foreground -->
+                    <g transform="translate(240, 160)" filter="url(#glowShadow)">
+                        <!-- Clock Outer Rim Shadow & Body -->
+                        <circle cx="45" cy="45" r="45" fill="url(#clockRim)" />
+                        <circle cx="45" cy="45" r="39" fill="url(#clockFace)" />
+
+                        <!-- Clock Center Pivot -->
+                        <circle cx="45" cy="45" r="4" fill="#1E3A8A" />
+
+                        <!-- Clock Hands (Showing 10:10 style) -->
+                        <line x1="45" y1="45" x2="33" y2="28" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" />
+                        <line x1="45" y1="45" x2="58" y2="34" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round" />
+
+                        <!-- Clock Ticks -->
+                        <circle cx="45" cy="12" r="2.5" fill="#3B82F6" />
+                        <circle cx="78" cy="45" r="2.5" fill="#3B82F6" />
+                        <circle cx="45" cy="78" r="2.5" fill="#3B82F6" />
+                        <circle cx="12" cy="45" r="2.5" fill="#3B82F6" />
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Glassmorphism Sign In Card -->
+    <div class="auth-right-panel">
+        <div class="auth-card-image1">
+            <!-- Top Card Checkmark Badge -->
+            <div class="auth-card-top-badge">
+                <div class="card-badge-glow-icon">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+
+            <h2 class="auth-card-title">Welcome Back</h2>
+            <p class="auth-card-subtitle">
+                Sign in to continue exploring all applications in daily life.
+            </p>
+
+            <form method="POST" action="{{ url_for('login') }}" class="auth-form-image1" novalidate>
+                <!-- Email Address Field -->
+                <div class="auth-input-group">
+                    <label for="email" class="auth-input-label">
+                        <i class="fa-regular fa-envelope"></i> Email Address
+                    </label>
+                    <div class="auth-input-box">
+                        <i class="fa-regular fa-envelope box-icon"></i>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="auth-text-input" 
+                            placeholder="student@example.com"
+                            value="{{ email or '' }}" 
+                            required 
+                            autofocus
+                        >
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div class="auth-input-group">
+                    <label for="password" class="auth-input-label">
+                        <i class="fa-solid fa-lock"></i> Password
+                    </label>
+                    <div class="auth-input-box">
+                        <i class="fa-solid fa-lock box-icon"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="auth-text-input" 
+                            placeholder="Enter your password" 
+                            required
+                        >
+                        <button type="button" class="auth-toggle-pwd" id="togglePasswordBtn" title="Toggle password visibility">
+                            <i class="fa-regular fa-eye-slash" id="passwordIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me and Forgot Password Row -->
+                <div class="auth-row-options">
+                    <label class="auth-checkbox-wrap">
+                        <input type="checkbox" name="remember" id="remember" checked>
+                        <span class="custom-check-box"></span>
+                        <span class="checkbox-text">Remember me</span>
+                    </label>
+                    <a href="javascript:void(0)" onclick="alert('For project demo, please use your registered email and password, or log in with admin: admin@dailylife.ai / admin123');" class="auth-forgot-link">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <!-- Gradient Submit Button -->
+                <button type="submit" class="auth-submit-gradient-btn">
+                    <span>&rarr;</span> Sign In
+                </button>
+
+                <!-- Bottom Link -->
+                <div class="auth-bottom-switch-link">
+                    Don't have an account? <a href="{{ url_for('signup') }}">Create one here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Show/Hide Password Toggle
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    const passwordInput = document.getElementById('password');
+    const passwordIcon = document.getElementById('passwordIcon');
+
+    if (toggleBtn && passwordInput && passwordIcon) {
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            passwordIcon.classList.toggle('fa-eye', isPassword);
+            passwordIcon.classList.toggle('fa-eye-slash', !isPassword);
+        });
+    }
+</script>
+{% endblock %}

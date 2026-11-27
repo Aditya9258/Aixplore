@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Knowledge Quiz – AI DailyLife{% endblock %}
+
+{% block content %}
+<div class="quiz-container">
+    <!-- Quiz Header with Progress & Question Counter -->
+    <div class="quiz-header-card glass-panel" id="quizHeaderCard">
+        <div>
+            <h1 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.25rem;">AI Knowledge Quiz</h1>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                Test your understanding of AI across Education, Healthcare, Banking, Transportation, Entertainment & Software Development.
+            </p>
+        </div>
+        <div style="text-align: right;">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Question</span>
+            <div style="font-size: 1.4rem; font-weight: 800; color: #A78BFA;" id="questionCounter">1 / 15</div>
+        </div>
+        <!-- Live Progress Bar -->
+        <div class="quiz-progress-bar-wrap">
+            <div class="quiz-progress-bar" id="quizProgressBar"></div>
+        </div>
+    </div>
+
+    <!-- Active Question Card -->
+    <div class="question-card glass-panel" id="questionBox">
+        <div class="question-badge" id="questionCategory">
+            <i class="fa-solid fa-tag"></i> Education
+        </div>
+
+        <h2 class="question-text" id="questionText">
+            Loading question...
+        </h2>
+
+        <!-- 4 Options -->
+        <div class="options-list" id="optionsContainer">
+            <!-- Dynamically populated by quiz.js -->
+        </div>
+
+        <!-- Instant Feedback Area -->
+        <div class="quiz-feedback-box" id="feedbackBox"></div>
+
+        <!-- Quiz Action Buttons -->
+        <div class="quiz-actions">
+            <button class="btn btn-secondary" id="prevBtn" disabled>
+                <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <button class="btn btn-primary" id="nextBtn" disabled>
+                Next <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Quiz Result & Summary Card (Hidden initially) -->
+    <div class="quiz-result-card glass-panel" id="resultCard">
+        <div class="score-circle">
+            <div class="score-number" id="finalScoreDisplay">0</div>
+            <div class="score-total" id="finalTotalDisplay">out of 15</div>
+        </div>
+
+        <h2 class="result-message" id="resultMessage">Quiz Completed!</h2>
+        <p class="result-subtext" id="resultSubtext">
+            Review your performance summary across all six industry domains below.
+        </p>
+
+        <!-- Retake Button -->
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem;">
+            <button class="btn btn-primary" id="retakeQuizBtn">
+                <i class="fa-solid fa-rotate-right"></i> Retake Quiz
+            </button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                <i class="fa-solid fa-chart-pie"></i> Return to Dashboard
+            </a>
+            <a href="{{ url_for('explorer') }}" class="btn btn-outline-primary">
+                <i class="fa-solid fa-compass"></i> Revisit AI Explorer
+            </a>
+        </div>
+
+        <!-- Correct/Incorrect Detailed Breakdown -->
+        <div class="quiz-summary-table-wrap">
+            <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">Answer Breakdown</h3>
+            <div class="table-responsive">
+                <table class="comparison-table" id="summaryTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 8%;">#</th>
+                            <th>Question</th>
+                            <th style="width: 25%;">Your Answer</th>
+                            <th style="width: 25%;">Correct Answer</th>
+                            <th style="width: 12%;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summaryTableBody">
+                        <!-- Populated by quiz.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Quiz JavaScript Engine -->
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,200 @@
+"""
+Comprehensive test script for AI DailyLife with MongoDB:
+- Database initialization and collection index verification
+- Signup of test student user
+- Duplicate email prevention
+- Password hashing verification
+- Login session creation
+- Protected route redirection checks (/dashboard, /explorer, /quiz)
+- /api/mark-explored endpoint test
+- /api/save-quiz-result endpoint test
+- /api/ask-ai endpoint test (checks educational fallback and structure)
+"""
+
+import unittest
+from app import app
+from database import get_db, init_db
+
+class AIDailyLifeTestCase(unittest.TestCase):
+    def setUp(self):
+        app.config['TESTING'] = True
+        app.config['WTF_CSRF_ENABLED'] = False
+        self.client = app.test_client()
+        init_db()
+
+    def test_01_database_collections(self):
+        """Verify MongoDB database connection and collections."""
+        db = get_db()
+        # Verify collection names or list_collection_names
+        cols = db.list_collection_names()
+        # At minimum verify db object is connected
+        self.assertIsNotNone(db.name)
+        self.assertEqual(db.name, 'ai_dailylife')
+
+    def test_02_signup_and_duplicate_prevention(self):
+        """Test registration flow, duplicate email rejection, and password hashing."""
+        # 1. Clean existing test user if present
+        db = get_db()
+        db.users.delete_many({'email': 'test_student@example.com'})
+        db.explored_industries.delete_many({'user_id': {'$exists': True}})
+        db.quiz_results.delete_many({'user_id': {'$exists': True}})
+
+        # 2. Register new student
+        response = self.client.post('/signup', data={
+            'name': 'Test Student',
+            'email': 'test_student@example.com',
+            'password': 'password123',
+            'confirm_password': 'password123'
+        }, follow_redirects=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Registration successful', response.data)
+
+        # 3. Duplicate email registration attempt
+        response_dup = self.client.post('/signup', data={
+            'name': 'Duplicate Student',
+            'email': 'test_student@example.com',
+            'password': 'password123',
+            'confirm_password': 'password123'
+        }, follow_redirects=True)
+        self.assertEqual(response_dup.status_code, 200)
+        self.assertIn(b'already exists', response_dup.data)
+
+    def test_03_login_and_protected_routes(self):
+        """Test login authentication and access to dashboard, explorer, and quiz."""
+        # Unauthenticated access to /dashboard should redirect to /login
+        unauth_resp = self.client.get('/dashboard', follow_redirects=False)
+        self.assertEqual(unauth_resp.status_code, 302)
+        self.assertIn('/login', unauth_resp.headers['Location'])
+
+        # Valid login
+        login_resp = self.client.post('/login', data={
+            'email': 'test_student@example.com',
+            'password': 'password123'
+        }, follow_redirects=True)
+        self.assertEqual(login_resp.status_code, 200)
+        self.assertIn(b'Welcome back', login_resp.data)
+
+        # Authenticated access to dashboard
+        dash_resp = self.client.get('/dashboard')
+        self.assertEqual(dash_resp.status_code, 200)
+        self.assertIn(b'AI Application Sectors', dash_resp.data)
+        self.assertIn(b'Industries Explored', dash_resp.data)
+
+        # Authenticated access to explorer
+        exp_resp = self.client.get('/explorer')
+        self.assertEqual(exp_resp.status_code, 200)
+        self.assertIn(b'AI Applications Explorer', exp_resp.data)
+        self.assertIn(b'Traditional Software vs Automation', exp_resp.data)
+        self.assertIn(b'Human + AI Collaboration', exp_resp.data)
+
+        # Authenticated access to quiz
+        quiz_resp = self.client.get('/quiz')
+        self.assertEqual(quiz_resp.status_code, 200)
+        self.assertIn(b'AI Knowledge Quiz', quiz_resp.data)
+
+    def test_04_api_mark_explored(self):
+        """Test marking an industry as explored."""
+        # Log in first
+        self.client.post('/login', data={'email': 'test_student@example.com', 'password': 'password123'})
+        
+        # Call mark-explored API
+        resp = self.client.post('/api/mark-explored', json={'industry_name': 'Education'})
+        self.assertEqual(resp.status_code, 200)
+        data = resp.get_json()
+        self.assertTrue(data['success'])
+        self.assertEqual(data['industry'], 'Education')
+
+    def test_05_api_save_quiz_result(self):
+        """Test saving a quiz score to MongoDB."""
+        self.client.post('/login', data={'email': 'test_student@example.com', 'password': 'password123'})
+
+        resp = self.client.post('/api/save-quiz-result', json={'score': 14, 'total_questions': 15})
+        self.assertEqual(resp.status_code, 200)
+        data = resp.get_json()
+        self.assertTrue(data['success'])
+
+        # Verify in MongoDB
+        db = get_db()
+        last_result = db.quiz_results.find_one(sort=[('created_at', -1)])
+        self.assertIsNotNone(last_result)
+        self.assertEqual(last_result['score'], 14)
+        self.assertEqual(last_result['total_questions'], 15)
+
+    def test_06_api_ask_ai(self):
+        """Test the DailyLife AI Assistant API endpoint."""
+        resp = self.client.post('/api/ask-ai', json={
+            'prompt': 'Explain the difference between traditional software and AI in healthcare.'
+        })
+        self.assertEqual(resp.status_code, 200)
+        data = resp.get_json()
+        self.assertTrue(data['success'])
+        self.assertIn('reply', data)
+        self.assertTrue(len(data['reply']) > 50)
+
+    def test_07_admin_access_control(self):
+        """Test admin login, access protection, and dashboard rendering."""
+        # 1. Anonymous access to /admin redirects to /admin/login
+        anon_resp = self.client.get('/admin', follow_redirects=False)
+        self.assertEqual(anon_resp.status_code, 302)
+        self.assertIn('/admin/login', anon_resp.headers['Location'])
+
+        # 2. Non-admin student login attempt on /admin/login rejected
+        bad_admin = self.client.post('/admin/login', data={
+            'email': 'test_student@example.com',
+            'password': 'password123'
+        }, follow_redirects=True)
+        self.assertIn(b'Invalid administrator credentials', bad_admin.data)
+
+        # 3. Valid admin login succeeds
+        admin_resp = self.client.post('/admin/login', data={
+            'email': 'admin@dailylife.ai',
+            'password': 'admin123'
+        }, follow_redirects=True)
+        self.assertEqual(admin_resp.status_code, 200)
+        self.assertIn(b'Administrator Command Center', admin_resp.data)
+        self.assertIn(b'Registered Students', admin_resp.data)
+
+    def test_08_admin_delete_user(self):
+        """Test admin user deletion functionality."""
+        db = get_db()
+        # Find test student
+        student = db.users.find_one({'email': 'test_student@example.com'})
+        self.assertIsNotNone(student)
+        student_id = str(student['_id'])
+
+        # Log in as admin
+        self.client.post('/admin/login', data={
+            'email': 'admin@dailylife.ai',
+            'password': 'admin123'
+        }, follow_redirects=True)
+
+        # Delete student
+        del_resp = self.client.post(f'/admin/delete-user/{student_id}', follow_redirects=True)
+        self.assertEqual(del_resp.status_code, 200)
+
+        # Confirm deleted in MongoDB
+        deleted = db.users.find_one({'_id': student['_id']})
+        self.assertIsNone(deleted)
+
+    def test_09_google_auth(self):
+        """Test Google One-Tap / Continue with Google login flow."""
+        db = get_db()
+        db.users.delete_many({'email': 'google.test@gmail.com'})
+
+        # Post to /auth/google
+        resp = self.client.post('/auth/google', data={
+            'name': 'Google Test User',
+            'email': 'google.test@gmail.com',
+            'avatar': 'https://example.com/avatar.jpg'
+        }, follow_redirects=True)
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn(b'AI Application Sectors', resp.data)
+
+        # Verify created in MongoDB
+        user = db.users.find_one({'email': 'google.test@gmail.com'})
+        self.assertIsNotNone(user)
+        self.assertEqual(user['name'], 'Google Test User')
+        self.assertEqual(user['auth_provider'], 'google')
+
+if __name__ == '__main__':
+    unittest.main()

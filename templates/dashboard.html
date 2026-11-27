@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard – AI DailyLife{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner glass-panel">
+        <div class="banner-content">
+            <span class="user-greeting-badge">
+                <i class="fa-solid fa-sparkles"></i> Welcome back, {{ current_user.name if current_user else 'Student' }}
+            </span>
+            <h1 class="banner-title">AI in Daily Life & Industry Sectors</h1>
+            <p class="banner-subtitle">
+                Track your exploration across major industries, review foundational AI concepts, test your understanding with assessments, and interact with the AI tutor.
+            </p>
+        </div>
+        <div class="banner-action">
+            <button id="openAssistantQuickBtn" class="btn btn-primary">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Ask DailyLife AI
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Stats Row -->
+    <div class="stats-overview">
+        <!-- Stat 1: Explored Sectors -->
+        <div class="stat-card glass-panel">
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-compass"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_explored }} / 6</h3>
+                <p>Industries Explored</p>
+            </div>
+        </div>
+
+        <!-- Stat 2: Total Quizzes -->
+        <div class="stat-card glass-panel">
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ total_quiz_attempts }}</h3>
+                <p>Quiz Attempts Completed</p>
+            </div>
+        </div>
+
+        <!-- Stat 3: Highest Quiz Score -->
+        <div class="stat-card glass-panel">
+            <div class="stat-icon green">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ highest_score }} / {{ total_questions }}</h3>
+                <p>Top Quiz Score</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Industry Exploration Cards -->
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">AI Application Sectors</h2>
+            <p class="section-subtitle">Select an industry to study real-world AI architectures, algorithms, benefits and human collaboration.</p>
+        </div>
+        <div>
+            <a href="{{ url_for('explorer') }}" class="btn btn-sm btn-outline-primary">
+                View All in Explorer <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="industries-grid">
+        {% for item in industries %}
+        <div class="industry-card glass-panel">
+            <div>
+                <div class="industry-card-header">
+                    <div class="industry-icon-wrapper">
+                        {% if item.icon == 'graduation-cap' %}
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        {% elif item.icon == 'hospital' %}
+                            <i class="fa-solid fa-hospital"></i>
+                        {% elif item.icon == 'university' %}
+                            <i class="fa-solid fa-building-columns"></i>
+                        {% elif item.icon == 'car' %}
+                            <i class="fa-solid fa-car"></i>
+                        {% elif item.icon == 'film' %}
+                            <i class="fa-solid fa-film"></i>
+                        {% elif item.icon == 'code' %}
+                            <i class="fa-solid fa-code"></i>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        {% if item.explored %}
+                            <span class="status-pill explored"><i class="fa-solid fa-check"></i> Explored</span>
+                        {% else %}
+                            <span class="status-pill">Pending</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="industry-card-body">
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.description }}</p>
+                </div>
+            </div>
+
+            <div>
+                <a href="{{ url_for('explorer') }}#sector-{{ item.id }}" class="btn btn-secondary btn-sm" style="width: 100%;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore {{ item.name }}
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Core Conceptual Pillars -->
+    <div class="comparison-section">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Core Conceptual Pillars</h2>
+                <p class="section-subtitle">Key knowledge points every computer application graduate must understand.</p>
+            </div>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="comparison-card glass-panel">
+                <span class="comp-badge trad">Foundations</span>
+                <h3 style="margin-bottom: 0.5rem;">Traditional vs Automation vs AI</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                    Learn how hardcoded rule-engines differ from workflow scripts and modern statistical machine learning models.
+                </p>
+                <a href="{{ url_for('explorer') }}#comparison-section" class="btn btn-sm btn-outline-primary">
+                    Review Comparison Table
+                </a>
+            </div>
+
+            <div class="comparison-card glass-panel highlight">
+                <span class="comp-badge ai">Synergy & Ethics</span>
+                <h3 style="margin-bottom: 0.5rem;">Human + AI Collaboration</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                    Discover the Human-in-the-Loop paradigm: AI provides speed and synthesis, humans provide context and ethics.
+                </p>
+                <a href="{{ url_for('explorer') }}#collaboration-section" class="btn btn-sm btn-primary">
+                    View Collaboration Framework
+                </a>
+            </div>
+
+            <div class="comparison-card glass-panel">
+                <span class="comp-badge auto">Self Assessment</span>
+                <h3 style="margin-bottom: 0.5rem;">15-Question Quiz</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                    Test your understanding with instant feedback, categorized questions, and automatic grade tracking.
+                </p>
+                <a href="{{ url_for('quiz') }}" class="btn btn-sm btn-secondary">
+                    Launch Quiz
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Quick shortcut button on dashboard to trigger chatbot drawer
+    document.getElementById('openAssistantQuickBtn')?.addEventListener('click', () => {
+        const chatWindow = document.getElementById('chatWindow');
+        if (chatWindow) {
+            chatWindow.classList.add('open');
+            document.getElementById('chatInput')?.focus();
+        }
+    });
+</script>
+{% endblock %}

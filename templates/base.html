@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI DailyLife – AI Applications Explorer{% endblock %}</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    {% block navbar %}
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% if current_user %}{{ url_for('dashboard') }}{% else %}{{ url_for('login') }}{% endif %}" class="nav-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="brand-title">
+                    AI <span>DailyLife</span>
+                </div>
+            </a>
+
+            {% if current_user %}
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+                        <i class="fa-solid fa-chart-pie"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('explorer') }}" class="{% if request.endpoint == 'explorer' %}active{% endif %}">
+                        <i class="fa-solid fa-compass"></i> AI Explorer
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('quiz') }}" class="{% if request.endpoint == 'quiz' %}active{% endif %}">
+                        <i class="fa-solid fa-circle-question"></i> Knowledge Quiz
+                    </a>
+                </li>
+                {% if current_user.is_admin %}
+                <li class="nav-item">
+                    <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}" style="color: #A78BFA; font-weight: 600;">
+                        <i class="fa-solid fa-shield-halved"></i> Admin Panel
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+
+            <div class="nav-user">
+                <div class="user-badge">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span>{{ current_user.name }}</span>
+                </div>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm" title="Log Out">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </a>
+            </div>
+            {% else %}
+            <div class="nav-user">
+                <a href="{{ url_for('login') }}" class="btn btn-secondary btn-sm">Login</a>
+                <a href="{{ url_for('signup') }}" class="btn btn-primary btn-sm">Sign Up</a>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+    {% endblock %}
+
+    <!-- Flash Messages -->
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <span>{{ message }}</span>
+                        <button class="alert-close" onclick="this.parentElement.remove();">&times;</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Floating DailyLife AI Chatbot Widget -->
+    {% block chat_widget %}
+    <div id="aiChatWidget" class="chat-widget-wrapper">
+        <button id="chatToggleBtn" class="chat-widget-btn" title="Ask DailyLife AI Assistant">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </button>
+
+        <div id="chatWindow" class="chat-window">
+            <div class="chat-header">
+                <div class="chat-header-title">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>DailyLife AI Assistant</span>
+                </div>
+                <button id="chatCloseBtn" class="chat-close-btn">&times;</button>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="chat-msg bot">
+                    <div class="msg-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="msg-bubble">
+                        👋 Hi <strong>{{ current_user.name if current_user else 'Student' }}</strong>! I'm your <strong>DailyLife AI Assistant</strong>.
+                        Ask me anything about how AI is applied in Education, Healthcare, Banking, Transportation, Entertainment, or Software Development!
+                    </div>
+                </div>
+            </div>
+
+            <form id="chatForm" class="chat-input-area">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Ask about AI applications, comparison..." autocomplete="off">
+                <button type="submit" class="chat-send-btn" title="Send Question">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+    {% endblock %}
+
+    <!-- Footer -->
+    {% block footer %}
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-copy">
+                &copy; {{ current_year }} <strong>AI DailyLife</strong> – MCA Mini Project. Built with Flask, MongoDB & Google Gemini.
+                <a href="{{ url_for('admin_dashboard') }}" style="color: var(--text-muted); text-decoration: none; margin-left: 1rem; font-size: 0.85rem;" title="Administrator Dashboard">
+                    <i class="fa-solid fa-shield-halved"></i> Admin Portal
+                </a>
+            </div>
+            <div class="footer-badge">
+                <i class="fa-solid fa-graduation-cap"></i> MCA Semester I Demonstration
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <!-- Main JavaScript files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

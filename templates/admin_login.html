@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Administrator Login – AI DailyLife{% endblock %}
+
+{% block content %}
+<div class="auth-container glass-panel">
+    <div class="auth-header">
+        <div class="brand-icon" style="margin: 0 auto 1rem; width: 52px; height: 52px; font-size: 1.5rem; background: linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.4)); border: 1px solid var(--primary-accent);">
+            <i class="fa-solid fa-shield-halved" style="color: var(--primary-accent);"></i>
+        </div>
+        <h1>Administrator Portal</h1>
+        <p>Access the control panel to view registered students, analytics, and metrics.</p>
+    </div>
+
+    <!-- Quick Credentials Helper -->
+    <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1.5rem; font-size: 0.85rem;">
+        <div style="font-weight: 600; color: var(--primary-accent); margin-bottom: 0.25rem;">
+            <i class="fa-solid fa-key"></i> Default Administrator Credentials:
+        </div>
+        <div style="color: var(--text-muted); display: flex; flex-direction: column; gap: 0.2rem;">
+            <span>Email: <code style="color: var(--text-primary); background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px;">admin@dailylife.ai</code></span>
+            <span>Password: <code style="color: var(--text-primary); background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px;">admin123</code></span>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('admin_login') }}" novalidate>
+        <!-- Email Input -->
+        <div class="form-group">
+            <label for="email">Admin Email</label>
+            <div class="form-input-wrapper">
+                <i class="fa-solid fa-envelope input-icon"></i>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="form-control" 
+                    placeholder="admin@dailylife.ai"
+                    value="{{ email or 'admin@dailylife.ai' }}" 
+                    required 
+                    autofocus
+                >
+            </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="form-input-wrapper">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    class="form-control" 
+                    placeholder="Enter admin password" 
+                    value="admin123"
+                    required
+                >
+                <button type="button" class="toggle-password" id="togglePasswordBtn" title="Show/Hide Password">
+                    <i class="fa-solid fa-eye" id="passwordIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.25rem;">
+            <i class="fa-solid fa-shield-halved"></i> Enter Admin Panel
+        </button>
+    </form>
+
+    <div class="auth-footer" style="margin-top: 1.5rem; text-align: center;">
+        <p>Not an administrator? <a href="{{ url_for('login') }}">Go to Student Login</a></p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Password visibility toggle
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    const passwordInput = document.getElementById('password');
+    const passwordIcon = document.getElementById('passwordIcon');
+
+    if (toggleBtn && passwordInput && passwordIcon) {
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            passwordIcon.classList.toggle('fa-eye', !isPassword);
+            passwordIcon.classList.toggle('fa-eye-slash', isPassword);
+        });
+    }
+</script>
+{% endblock %}
