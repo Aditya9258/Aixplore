@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}AI DailyLife – AI Applications Explorer{% endblock %}</title>
+    <script>
+        try { if (localStorage.getItem('ai-dailylife-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (_) {}
+    </script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +14,7 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
@@ -63,16 +66,32 @@
                 <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm" title="Log Out">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
                 </a>
+                <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>
+                </button>
             </div>
             {% else %}
             <div class="nav-user">
                 <a href="{{ url_for('login') }}" class="btn btn-secondary btn-sm">Login</a>
                 <a href="{{ url_for('signup') }}" class="btn btn-primary btn-sm">Sign Up</a>
+                <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>
+                </button>
             </div>
             {% endif %}
         </div>
     </nav>
     {% endblock %}
+
+    {% set breadcrumb_labels = {'dashboard': 'Dashboard', 'explorer': 'AI Explorer', 'quiz': 'Knowledge Quiz', 'admin_dashboard': 'Admin Panel'} %}
+    {% if current_user and request.endpoint in breadcrumb_labels %}
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol>
+            {% if request.endpoint != 'dashboard' %}<li><a href="{{ url_for('dashboard') }}">Home</a></li>{% endif %}
+            <li aria-current="page">{{ breadcrumb_labels[request.endpoint] }}</li>
+        </ol>
+    </nav>
+    {% endif %}
 
     <!-- Flash Messages -->
     <div class="flash-container">
@@ -149,8 +168,8 @@
     {% endblock %}
 
     <!-- Main JavaScript files -->
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=2"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}?v=2"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

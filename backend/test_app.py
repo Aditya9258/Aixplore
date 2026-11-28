@@ -18,6 +18,7 @@ import os
 os.environ['DATABASE_URL'] = ''
 os.environ['POSTGRES_URL'] = ''
 os.environ['DATABASE_PATH'] = ':memory:'
+os.environ['GEMINI_API_KEY'] = ''
 os.environ.pop('VERCEL', None)
 from dotenv import load_dotenv
 load_dotenv()
@@ -91,6 +92,8 @@ class AIDailyLifeTestCase(unittest.TestCase):
         # Authenticated access to dashboard
         dash_resp = self.client.get('/dashboard')
         self.assertEqual(dash_resp.status_code, 200)
+        self.assertIn(b'aria-label="Breadcrumb"', dash_resp.data)
+        self.assertIn(b'id="themeToggle"', dash_resp.data)
         self.assertIn(b'AI Application Sectors', dash_resp.data)
         self.assertIn(b'Industries Explored', dash_resp.data)
 
@@ -98,6 +101,10 @@ class AIDailyLifeTestCase(unittest.TestCase):
         exp_resp = self.client.get('/explorer')
         self.assertEqual(exp_resp.status_code, 200)
         self.assertIn(b'AI Applications Explorer', exp_resp.data)
+        self.assertIn(b'id="sectorSearch"', exp_resp.data)
+        self.assertIn(b'id="sectorCategory"', exp_resp.data)
+        self.assertIn(b'Capability comparison', exp_resp.data)
+        self.assertIn(b'id="exportComparisonBtn"', exp_resp.data)
         self.assertIn(b'Traditional Software vs Automation', exp_resp.data)
         self.assertIn(b'Human + AI Collaboration', exp_resp.data)
 
@@ -137,7 +144,8 @@ class AIDailyLifeTestCase(unittest.TestCase):
     def test_06_api_ask_ai(self):
         """Test the DailyLife AI Assistant API endpoint."""
         resp = self.client.post('/api/ask-ai', json={
-            'prompt': 'Explain the difference between traditional software and AI in healthcare.'
+            'prompt': 'Explain one AI application and its benefits.',
+            'industry': 'Education',
         })
         self.assertEqual(resp.status_code, 200)
         data = resp.get_json()

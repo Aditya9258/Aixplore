@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Password Visibility Toggle for Login & Signup
     setupPasswordToggle('password', 'togglePasswordBtn', 'passwordIcon');
     setupPasswordToggle('confirm_password', 'toggleConfirmBtn', 'confirmIcon');
+    setupThemeToggle();
+    setupComparisonExport();
 
     // 2. Auto-dismiss alerts after 6 seconds
     const alerts = document.querySelectorAll('.alert');
@@ -21,6 +23,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Highlight current industry pill in explorer on scroll
     setupScrollSpy();
 });
+
+function setupThemeToggle() {
+    const button = document.getElementById('themeToggle');
+    if (!button) return;
+
+    const updateButton = () => {
+        const light = document.documentElement.dataset.theme === 'light';
+        button.setAttribute('aria-pressed', String(light));
+        button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+        button.querySelector('i').className = `fa-solid ${light ? 'fa-moon' : 'fa-sun'}`;
+        button.querySelector('span').textContent = light ? 'Dark mode' : 'Light mode';
+    };
+
+    updateButton();
+    button.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        if (nextTheme === 'dark') delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = nextTheme;
+        try { localStorage.setItem('ai-dailylife-theme', nextTheme); } catch (_) {}
+        updateButton();
+    });
+}
 
 /**
  * Reusable password visibility toggle helper
@@ -71,5 +95,27 @@ function setupScrollSpy() {
                 });
             }
         });
+    });
+}
+
+function setupComparisonExport() {
+    const button = document.getElementById('exportComparisonBtn');
+    const grid = document.querySelector('.capability-grid');
+    if (!button || !grid) return;
+
+    button.addEventListener('click', () => {
+        const cells = Array.from(grid.children);
+        const rows = [];
+        for (let index = 0; index < cells.length; index += 4) {
+            rows.push(cells.slice(index, index + 4).map(cell => cell.innerText.trim()));
+        }
+        const csv = rows.map(row => row.map(value => `"${value.replace(/"/g, '""')}"`).join(',')).join('\r\n');
+        const file = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'ai-approach-comparison.csv';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 }

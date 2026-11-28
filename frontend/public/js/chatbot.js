@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!chatToggleBtn || !chatWindow || !chatForm) return;
 
     // Toggle Chat Window Open / Close
-    chatToggleBtn.addEventListener('click', () => {modify 
+    chatToggleBtn.addEventListener('click', () => {
         chatWindow.classList.toggle('open');
         if (chatWindow.classList.contains('open')) {
             chatInput.focus();

@@ -89,7 +89,7 @@ Deep-dive architectural breakdowns across six industries:
 | **Frontend** | HTML5, CSS3, JavaScript | Modern, vanilla implementation without heavy frameworks |
 | **Template Engine** | Jinja2 | Reusable components and template inheritance |
 | **Database** | SQLite locally, PostgreSQL on Vercel | Relational storage with foreign keys |
-| **AI Integration** | Google Gen AI Python SDK | Google Gemini models (`gemini-2.5-flash`) |
+| **AI Integration** | Google Gen AI Python SDK | Google Gemini models (`gemini-3.8-flash`) |
 | **Styling** | Futuristic Glassmorphism | Dark theme (`#080B16`), violet & electric blue gradients |
 
 ---
@@ -210,7 +210,7 @@ Open `.env` in a text editor and add your **Google Gemini API Key**:
 ```env
 SECRET_KEY=your_secure_secret_key_here
 GEMINI_API_KEY=AIzaSy...your_gemini_api_key...
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.8-flash
 PORT=5000
 ```
 > **Tip:** You can obtain a free Gemini API key from [Google AI Studio](https://aistudio.google.com/).  

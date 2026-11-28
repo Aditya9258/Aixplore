@@ -394,6 +394,12 @@ def save_quiz_result():
     return jsonify({'success': True, 'message': 'Quiz score saved successfully'})
 
 
+@app.route('/auth/google', methods=['POST'])
+def google_auth_disabled():
+    """Keep the retired Google login endpoint explicitly disabled."""
+    return jsonify({'success': False, 'message': 'Google sign-in is not configured.'}), 404
+
+
 @app.route('/api/ask-ai', methods=['POST'])
 def ask_ai():
     """
@@ -409,10 +415,12 @@ def ask_ai():
 
     if not prompt:
         return jsonify({'success': False, 'error': 'Please provide a question or topic.'}), 400
+    if len(prompt) > 2000:
+        return jsonify({'success': False, 'error': 'Please keep your question under 2,000 characters.'}), 400
 
     # Check for API Key
     api_key = Config.GEMINI_API_KEY
-    model_name = Config.GEMINI_MODEL or 'gemini-2.5-flash'
+    model_name = Config.GEMINI_MODEL or 'gemini-3.8-flash'
 
     system_instruction = (
         "You are 'DailyLife AI Assistant', an engaging, pedagogical AI educator "
@@ -425,7 +433,6 @@ def ask_ai():
         "Emphasize Human-AI Collaboration and responsible AI ethics. "
         "Format your answer with clean Markdown, bullet points, and bold terms for easy reading."
     )
-
     # If API key is not configured, provide a rich educational fallback response
     if not api_key or api_key == 'your_gemini_api_key_here':
         fallback_reply = (

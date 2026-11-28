@@ -26,6 +26,27 @@
     <a href="#collaboration-section" class="industry-nav-btn" style="border-color: rgba(139, 92, 246, 0.5);"><i class="fa-solid fa-handshake"></i> Human + AI</a>
 </div>
 
+<section class="explorer-tools glass-panel" aria-label="Search and filter sectors">
+    <label class="explorer-search-wrap" for="sectorSearch">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="sectorSearch" type="search" placeholder="Search AI applications, examples, or concepts..." autocomplete="off">
+    </label>
+    <label class="explorer-category-wrap" for="sectorCategory">
+        <span>Category</span>
+        <select id="sectorCategory">
+            <option value="all">All sectors</option>
+            <option value="Education">Education</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Banking">Banking</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Software Development">Software Development</option>
+        </select>
+    </label>
+    <p id="explorerResultsSummary" class="explorer-results-summary" aria-live="polite">Showing all 6 sectors</p>
+</section>
+<p id="explorerNoResults" class="explorer-no-results" hidden>No matching sectors or content. Try another search.</p>
+
 <!-- ==========================================================
      INDUSTRY 1: EDUCATION
 ========================================================== -->
@@ -501,6 +522,46 @@
         </div>
     </div>
 
+    <div class="comparison-infographic glass-panel" role="group" aria-labelledby="capability-title">
+        <div class="comparison-infographic-heading">
+            <div>
+                <h3 id="capability-title">Capability comparison</h3>
+                <p>Qualitative overview based on how each approach works.</p>
+            </div>
+            <div class="comparison-legend" aria-label="Scale: low, some, high">
+                <span><i class="legend-dot low"></i>Low</span>
+                <span><i class="legend-dot some"></i>Some</span>
+                <span><i class="legend-dot high"></i>High</span>
+            </div>
+        </div>
+        <div class="capability-grid">
+            <div class="capability-grid-heading">Capability</div>
+            <div class="capability-grid-heading">Traditional</div>
+            <div class="capability-grid-heading">Automation</div>
+            <div class="capability-grid-heading">AI</div>
+            <div class="capability-name">Follows explicit rules</div>
+            <div class="capability-cell"><span class="capability-meter high" role="img" aria-label="High"><i></i></span><span>High</span></div>
+            <div class="capability-cell"><span class="capability-meter some" role="img" aria-label="Some"><i></i></span><span>Some</span></div>
+            <div class="capability-cell"><span class="capability-meter some" role="img" aria-label="Some"><i></i></span><span>Some</span></div>
+            <div class="capability-name">Automates repeatable work</div>
+            <div class="capability-cell"><span class="capability-meter low" role="img" aria-label="Low"><i></i></span><span>Low</span></div>
+            <div class="capability-cell"><span class="capability-meter high" role="img" aria-label="High"><i></i></span><span>High</span></div>
+            <div class="capability-cell"><span class="capability-meter some" role="img" aria-label="Some"><i></i></span><span>Some</span></div>
+            <div class="capability-name">Learns from data</div>
+            <div class="capability-cell"><span class="capability-meter low" role="img" aria-label="Low"><i></i></span><span>Low</span></div>
+            <div class="capability-cell"><span class="capability-meter low" role="img" aria-label="Low"><i></i></span><span>Low</span></div>
+            <div class="capability-cell"><span class="capability-meter high" role="img" aria-label="High"><i></i></span><span>High</span></div>
+            <div class="capability-name">Adapts to new patterns</div>
+            <div class="capability-cell"><span class="capability-meter low" role="img" aria-label="Low"><i></i></span><span>Low</span></div>
+            <div class="capability-cell"><span class="capability-meter low" role="img" aria-label="Low"><i></i></span><span>Low</span></div>
+            <div class="capability-cell"><span class="capability-meter high" role="img" aria-label="High"><i></i></span><span>High</span></div>
+        </div>
+    </div>
+
+    <button id="exportComparisonBtn" class="btn btn-secondary export-data-btn" type="button">
+        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Export comparison CSV
+    </button>
+
     <!-- Comparative High-Level Cards -->
     <div class="comparison-grid">
         <div class="comparison-card glass-panel">
@@ -692,6 +753,44 @@
 
 {% block extra_js %}
 <script>
+    // Filter sector content locally; no extra requests or libraries are needed.
+    const sectorSearch = document.getElementById('sectorSearch');
+    const sectorCategory = document.getElementById('sectorCategory');
+    const explorerSummary = document.getElementById('explorerResultsSummary');
+    const explorerNoResults = document.getElementById('explorerNoResults');
+    const explorerSectors = Array.from(document.querySelectorAll('.industry-detail-block'));
+
+    function filterExplorerSectors() {
+        const query = sectorSearch.value.trim().toLocaleLowerCase();
+        const category = sectorCategory.value;
+        let visibleCount = 0;
+
+        explorerSectors.forEach(section => {
+            const isCategoryMatch = category === 'all' || section.dataset.industryName === category;
+            const cards = Array.from(section.querySelectorAll('.subsection-card'));
+            const sectionMatches = !query || section.textContent.toLocaleLowerCase().includes(query);
+            const visible = isCategoryMatch && sectionMatches;
+
+            section.hidden = !visible;
+            if (visible) {
+                visibleCount += 1;
+                cards.forEach(card => {
+                    card.hidden = Boolean(query) && !card.textContent.toLocaleLowerCase().includes(query);
+                });
+            } else {
+                cards.forEach(card => { card.hidden = false; });
+            }
+        });
+
+        explorerSummary.textContent = query || category !== 'all'
+            ? `Showing ${visibleCount} of 6 sectors`
+            : 'Showing all 6 sectors';
+        explorerNoResults.hidden = visibleCount > 0;
+    }
+
+    sectorSearch.addEventListener('input', filterExplorerSectors);
+    sectorCategory.addEventListener('change', filterExplorerSectors);
+
     // Handle interactive "Mark as Explored" buttons
     document.querySelectorAll('.mark-explored-btn').forEach(btn => {
         btn.addEventListener('click', async () => {

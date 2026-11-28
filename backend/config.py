@@ -27,7 +27,7 @@ class Config:
     
     # Google Gemini API Settings
     GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '').strip()
-    GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-2.5-flash').strip()
+    GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.8-flash').strip()
     
     # Session Cookie Security
     SESSION_COOKIE_HTTPONLY = True
