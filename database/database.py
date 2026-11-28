@@ -283,8 +283,10 @@ def get_db():
         if Config.DATABASE_URL:
             _db = PostgresDatabase(Config.DATABASE_URL)
         else:
-            if Config.IS_VERCEL:
-                raise RuntimeError('Set DATABASE_URL to a hosted PostgreSQL connection string on Vercel.')
+            if Config.IS_VERCEL or Config.IS_RENDER:
+                raise RuntimeError(
+                    'Set DATABASE_URL to a persistent PostgreSQL connection string for hosted deployments.'
+                )
             _db = SQLiteDatabase(Config.DATABASE_PATH)
     return _db
 
@@ -369,8 +371,8 @@ def init_db():
     admin_email = (os.environ.get('ADMIN_EMAIL') or 'team2mcaaids@gmail.com').strip().lower()
     admin_password = os.environ.get('ADMIN_PASSWORD', '')
     if not admin_password:
-        if Config.IS_VERCEL:
-            raise RuntimeError('Set ADMIN_PASSWORD in Vercel Project Environment Variables.')
+        if Config.IS_VERCEL or Config.IS_RENDER:
+            raise RuntimeError('Set ADMIN_PASSWORD in your hosting provider environment variables.')
         print('ADMIN_PASSWORD is not set; administrator account was not provisioned.')
         return
 

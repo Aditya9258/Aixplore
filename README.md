@@ -237,19 +237,19 @@ Open your browser and navigate to:
 http://127.0.0.1:5000
 ```
 
-### Deploying to Vercel
+### Deploying to Render
 
-The Flask application lives in `backend/`, SQL access code lives in `database/`, and HTML templates and browser assets live in `frontend/`. `pyproject.toml` points Vercel to `backend.app:app`, and `vercel.json` serves `frontend/public/` as static output while bundling the templates with the function.
+The Flask application entry point is `backend.app:app`. In the Render Web Service settings, use `pip install -r requirements.txt` as the build command and `gunicorn backend.app:app` as the start command.
 
-Local development uses SQLite. Vercel Functions have a read-only filesystem, so hosted login and account data must use PostgreSQL. Create a PostgreSQL database through a Vercel Marketplace provider and set these Project Environment Variables before deployment:
+The local SQLite database is only for development. Render's service filesystem is ephemeral by default, so SQLite user accounts can disappear on deploys or restarts. Attach the app to a persistent PostgreSQL database and set these Web Service environment variables:
 
-- `DATABASE_URL` (or `POSTGRES_URL`): the provider's PostgreSQL connection string.
-- `SECRET_KEY`: a long, random secret used to sign sessions.
+- `DATABASE_URL`: the database's **Internal Database URL** when the database is in the same Render region as the Web Service.
+- `SECRET_KEY`: a long, random value; keep it unchanged across deploys so existing login sessions remain valid.
 - `ADMIN_PASSWORD`: the initial administrator password.
 - `ADMIN_EMAIL`: optional; defaults to `team2mcaaids@gmail.com`.
 - `GEMINI_API_KEY`: optional; the assistant uses a built-in fallback without it.
 
-The local `ai_dailylife.db` is ignored by Git and is not copied to Vercel. The hosted PostgreSQL database starts with its own schema and admin account; local user records are not copied automatically.
+The schema and administrator account are initialized at startup. The local `ai_dailylife.db` is ignored by Git and is not copied to Render, so local or previously ephemeral user accounts are not imported automatically. After connecting PostgreSQL, users whose accounts were only in the old SQLite file may need to register once again; their new accounts will persist in PostgreSQL.
 
 ---
 

@@ -10,10 +10,11 @@ class Config:
     # Flask Secret Key for session signing
     SECRET_KEY = os.environ.get('SECRET_KEY', 'ai-dailylife-dev-secret-key-2026')
     IS_VERCEL = bool(os.environ.get('VERCEL'))
-    if IS_VERCEL and not os.environ.get('SECRET_KEY'):
-        raise RuntimeError('Set SECRET_KEY in Vercel Project Environment Variables.')
+    IS_RENDER = bool(os.environ.get('RENDER'))
+    if (IS_VERCEL or IS_RENDER) and not os.environ.get('SECRET_KEY'):
+        raise RuntimeError('Set SECRET_KEY in your hosting provider environment variables.')
     
-    # Vercel Functions cannot persist local files, so production uses hosted PostgreSQL.
+    # Hosted services need a persistent PostgreSQL database; local development uses SQLite.
     DATABASE_URL = (
         os.environ.get('DATABASE_URL', '').strip()
         or os.environ.get('POSTGRES_URL', '').strip()
@@ -32,4 +33,4 @@ class Config:
     # Session Cookie Security
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'
-    SESSION_COOKIE_SECURE = IS_VERCEL or bool(os.environ.get('RENDER'))
+    SESSION_COOKIE_SECURE = IS_VERCEL or IS_RENDER

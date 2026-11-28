@@ -20,6 +20,7 @@ os.environ['POSTGRES_URL'] = ''
 os.environ['DATABASE_PATH'] = ':memory:'
 os.environ['GEMINI_API_KEY'] = ''
 os.environ.pop('VERCEL', None)
+os.environ.pop('RENDER', None)
 from dotenv import load_dotenv
 load_dotenv()
 os.environ.setdefault('ADMIN_PASSWORD', 'admin123')
