@@ -244,12 +244,9 @@ http://127.0.0.1:5000
 
 ### Deploying to Render
 
-This repository includes a `render.yaml` Blueprint with the Python build and Gunicorn start commands. When creating a new Render Blueprint, provide these private environment values when prompted:
+This repository includes a `render.yaml` Blueprint with the Python build and Gunicorn start commands. The app uses SQLite and creates its schema automatically. For a new Render Blueprint, provide `ADMIN_PASSWORD` when prompted. For an existing Render Web Service, set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SECRET_KEY` under **Environment**, then redeploy.
 
-- `MONGO_URI`: MongoDB Atlas application connection string. A local `127.0.0.1` URI cannot be reached from Render.
-- `ADMIN_PASSWORD`: the password for the administrator email configured in the Blueprint.
-
-For an existing Render Web Service, set `MONGO_URI`, `MONGO_DB_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SECRET_KEY` under **Environment**, then redeploy. The service checks MongoDB at startup and exposes `/healthz` as its health check, so a missing or unreachable database is visible in the deploy logs instead of appearing as a broken login page.
+The local `ai_dailylife.db` file is ignored by Git and is not copied to Render. Render's free web services use an ephemeral filesystem, so hosted SQLite data can be lost after a restart or deploy. Keep the service's database file under a paid persistent disk if hosted records must persist; otherwise use a managed database for production.
 
 ---
 

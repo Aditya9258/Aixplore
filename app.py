@@ -7,8 +7,6 @@ from flask import (
     url_for, session, flash, jsonify
 )
 from werkzeug.security import generate_password_hash, check_password_hash
-from bson import ObjectId
-
 from config import Config
 from database import get_db, init_db
 
@@ -21,7 +19,7 @@ init_db()
 
 @app.route('/healthz')
 def health_check():
-    """Report healthy only when the backing MongoDB is reachable."""
+    """Report healthy only when the SQLite database is accessible."""
     get_db().command('ping')
     return {'status': 'ok'}, 200
 
@@ -204,7 +202,7 @@ def signup():
 def auth_google():
     """
     Handles Google Authentication.
-    Accepts user details from Google Sign-In, creates/finds the user in MongoDB,
+    Accepts user details from Google Sign-In, creates/finds the user in SQLite,
     and seamlessly signs them into the dashboard.
     """
     if request.method == 'POST':
@@ -632,7 +630,11 @@ def admin_dashboard():
     recent_quiz_docs = list(db.quiz_results.find().sort('created_at', -1).limit(10))
     recent_quizzes = []
     for rq in recent_quiz_docs:
-        u = db.users.find_one({'_id': ObjectId(rq['user_id'])}) if ObjectId.is_valid(rq.get('user_id', '')) else None
+        try:
+            quiz_user_id = int(rq.get('user_id'))
+        except (TypeError, ValueError):
+            quiz_user_id = None
+        u = db.users.find_one({'_id': quiz_user_id}) if quiz_user_id is not None else None
         recent_quizzes.append({
             'user_name': u['name'] if u else 'Student',
             'user_email': u['email'] if u else 'N/A',
@@ -659,14 +661,22 @@ def admin_dashboard():
 def admin_delete_user(user_id):
     """Deletes a student account and cascades to quiz results and exploration records."""
     db = get_db()
-    if ObjectId.is_valid(user_id):
-        target = db.users.find_one({'_id': ObjectId(user_id)})
+    try:
+        target_id = int(user_id)
+    except (TypeError, ValueError):
+        target_id = None
+
+    if target_id is not None:
+        target = db.users.find_one({'_id': target_id})
+        if not target:
+            flash('Student account was not found.', 'warning')
+            return redirect(url_for('admin_dashboard'))
         if target and target.get('is_admin'):
             flash('Cannot delete an administrator account.', 'danger')
             return redirect(url_for('admin_dashboard'))
 
         # Delete user
-        db.users.delete_one({'_id': ObjectId(user_id)})
+        db.users.delete_one({'_id': target_id})
         # Cascade delete quiz results and explored industries
         db.quiz_results.delete_many({'user_id': user_id})
         db.explored_industries.delete_many({'user_id': user_id})

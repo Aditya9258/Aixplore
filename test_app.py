@@ -1,6 +1,6 @@
 """
-Comprehensive test script for AI DailyLife with MongoDB:
-- Database initialization and collection index verification
+Comprehensive test script for AI DailyLife with SQLite:
+- Database initialization and table verification
 - Signup of test student user
 - Duplicate email prevention
 - Password hashing verification
@@ -12,8 +12,12 @@ Comprehensive test script for AI DailyLife with MongoDB:
 """
 
 import unittest
+import os
 from app import app
 from database import get_db, init_db
+
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'team2mcaaids@gmail.com')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'admin123')
 
 class AIDailyLifeTestCase(unittest.TestCase):
     def setUp(self):
@@ -23,7 +27,7 @@ class AIDailyLifeTestCase(unittest.TestCase):
         init_db()
 
     def test_01_database_collections(self):
-        """Verify MongoDB database connection and collections."""
+        """Verify the SQLite database and tables."""
         db = get_db()
         # Verify collection names or list_collection_names
         cols = db.list_collection_names()
@@ -105,7 +109,7 @@ class AIDailyLifeTestCase(unittest.TestCase):
         self.assertEqual(data['industry'], 'Education')
 
     def test_05_api_save_quiz_result(self):
-        """Test saving a quiz score to MongoDB."""
+        """Test saving a quiz score to SQLite."""
         self.client.post('/login', data={'email': 'test_student@example.com', 'password': 'password123'})
 
         resp = self.client.post('/api/save-quiz-result', json={'score': 14, 'total_questions': 15})
@@ -113,7 +117,7 @@ class AIDailyLifeTestCase(unittest.TestCase):
         data = resp.get_json()
         self.assertTrue(data['success'])
 
-        # Verify in MongoDB
+        # Verify in SQLite
         db = get_db()
         last_result = db.quiz_results.find_one(sort=[('created_at', -1)])
         self.assertIsNotNone(last_result)
@@ -147,8 +151,8 @@ class AIDailyLifeTestCase(unittest.TestCase):
 
         # 3. Valid admin login succeeds
         admin_resp = self.client.post('/admin/login', data={
-            'email': 'admin@dailylife.ai',
-            'password': 'admin123'
+            'email': ADMIN_EMAIL,
+            'password': ADMIN_PASSWORD
         }, follow_redirects=True)
         self.assertEqual(admin_resp.status_code, 200)
         self.assertIn(b'Administrator Command Center', admin_resp.data)
@@ -164,15 +168,15 @@ class AIDailyLifeTestCase(unittest.TestCase):
 
         # Log in as admin
         self.client.post('/admin/login', data={
-            'email': 'admin@dailylife.ai',
-            'password': 'admin123'
+            'email': ADMIN_EMAIL,
+            'password': ADMIN_PASSWORD
         }, follow_redirects=True)
 
         # Delete student
         del_resp = self.client.post(f'/admin/delete-user/{student_id}', follow_redirects=True)
         self.assertEqual(del_resp.status_code, 200)
 
-        # Confirm deleted in MongoDB
+        # Confirm deleted in SQLite
         deleted = db.users.find_one({'_id': student['_id']})
         self.assertIsNone(deleted)
 
@@ -190,7 +194,7 @@ class AIDailyLifeTestCase(unittest.TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertIn(b'AI Application Sectors', resp.data)
 
-        # Verify created in MongoDB
+        # Verify created in SQLite
         user = db.users.find_one({'email': 'google.test@gmail.com'})
         self.assertIsNotNone(user)
         self.assertEqual(user['name'], 'Google Test User')
