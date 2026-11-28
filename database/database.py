@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from werkzeug.security import generate_password_hash
-from .config import Config
+from backend.config import Config
 
 
 _db = None

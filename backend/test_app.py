@@ -24,7 +24,7 @@ load_dotenv()
 os.environ.setdefault('ADMIN_PASSWORD', 'admin123')
 
 from .app import app
-from .database import get_db, init_db
+from database.database import get_db, init_db
 
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'team2mcaaids@gmail.com')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'admin123')

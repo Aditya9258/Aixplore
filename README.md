@@ -98,11 +98,13 @@ Deep-dive architectural breakdowns across six industries:
 
 ```text
 AI-DailyLife/
-|-- backend/                 # Flask application and database code
+|-- backend/                 # Flask application and configuration
 |   |-- app.py
 |   |-- config.py
-|   |-- database.py
 |   |-- test_app.py
+|   `-- __init__.py
+|-- database/                # SQL database adapter
+|   |-- database.py
 |   `-- __init__.py
 |-- frontend/
 |   |-- templates/            # Jinja2 HTML templates
@@ -112,10 +114,10 @@ AI-DailyLife/
 |-- .python-version
 |-- requirements.txt
 |-- .env.example
-`-- .gitignore```
+`-- .gitignore
+```
 
 ---
-
 ## 🗄️ 5. Database Schema Design
 
 The local SQLite database (`ai_dailylife.db`) and hosted PostgreSQL database contain three relational tables:
@@ -216,7 +218,7 @@ PORT=5000
 
 ### Step 5: Initialize the Database
 ```bash
-python -m backend.database
+python -m database.database
 ```
 *(The tables are also automatically created when starting the backend application.)*
 
@@ -237,7 +239,7 @@ http://127.0.0.1:5000
 
 ### Deploying to Vercel
 
-The Flask application and database code live in `backend/`; HTML templates and browser assets live in `frontend/`. `pyproject.toml` points Vercel to `backend.app:app`, and `vercel.json` serves `frontend/public/` as static output while bundling the templates with the function.
+The Flask application lives in `backend/`, SQL access code lives in `database/`, and HTML templates and browser assets live in `frontend/`. `pyproject.toml` points Vercel to `backend.app:app`, and `vercel.json` serves `frontend/public/` as static output while bundling the templates with the function.
 
 Local development uses SQLite. Vercel Functions have a read-only filesystem, so hosted login and account data must use PostgreSQL. Create a PostgreSQL database through a Vercel Marketplace provider and set these Project Environment Variables before deployment:
 
@@ -265,7 +267,7 @@ The local `ai_dailylife.db` is ignored by Git and is not copied to Vercel. The h
 
 ## 🎓 8. Academic Notes & Demonstrations (MCA Mini Project)
 
-- **Simplicity & Readability:** Clean separation of concerns (`backend/` contains the app and database, `frontend/` contains templates and browser assets).
+- **Simplicity & Readability:** Clean separation of concerns (`backend/` contains the app, `database/` contains SQL access, and `frontend/` contains templates and browser assets).
 - **Security Best Practices:** Passwords are never stored in plain text; SQL queries utilize parameter substitution (`?`).
 - **Explainability:** All code files include descriptive docstrings and comments explaining foundational concepts for viva/presentation examinations.
 
