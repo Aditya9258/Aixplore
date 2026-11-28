@@ -28,7 +28,7 @@ Many introductory computer applications and engineering curricula teach Artifici
 - Secure student account registration with email validation.
 - Werkzeug salted password hashing (`generate_password_hash` & `check_password_hash`).
 - Session-based access control protecting Dashboard, Explorer, and Quiz routes.
-- Parameterized SQLite queries preventing SQL injection vulnerabilities.
+- Parameterized database queries preventing SQL injection vulnerabilities.
 
 ### 📊 Modern Glassmorphism Dashboard
 - Welcome greeting personalized with student name.
@@ -76,7 +76,7 @@ Deep-dive architectural breakdowns across six industries:
 - Instant answer feedback highlighting correct/incorrect choices with explanations.
 - Dynamic progress bar and navigation buttons (Next/Previous).
 - Final score screen with percentage tiers and comprehensive review breakdown table.
-- Automatic score persistence to SQLite database.
+- Automatic score persistence to the configured SQL database (SQLite locally, PostgreSQL on Vercel).
 
 ---
 
@@ -88,7 +88,7 @@ Deep-dive architectural breakdowns across six industries:
 | **Framework** | Flask 3 | Lightweight WSGI web framework |
 | **Frontend** | HTML5, CSS3, JavaScript | Modern, vanilla implementation without heavy frameworks |
 | **Template Engine** | Jinja2 | Reusable components and template inheritance |
-| **Database** | SQLite 3 | Zero-configuration relational database with foreign keys |
+| **Database** | SQLite locally, PostgreSQL on Vercel | Relational storage with foreign keys |
 | **AI Integration** | Google Gen AI Python SDK | Google Gemini models (`gemini-2.5-flash`) |
 | **Styling** | Futuristic Glassmorphism | Dark theme (`#080B16`), violet & electric blue gradients |
 
@@ -98,37 +98,27 @@ Deep-dive architectural breakdowns across six industries:
 
 ```text
 AI-DailyLife/
-│
-├── app.py                   # Core Flask application, routes & API endpoints
-├── config.py                # Environment configuration & settings
-├── database.py              # SQLite connection helper & schema initializer
-├── test_app.py              # Automated test suite (6 unittests)
-├── requirements.txt         # Python package dependencies
-├── .env.example             # Template for environment variables
-├── .gitignore               # Ignored files for version control
-│
-├── templates/               # Jinja2 HTML templates
-│   ├── base.html            # Base layout with navbar, footer & chatbot widget
-│   ├── login.html           # Student login page
-│   ├── signup.html          # Student registration page
-│   ├── dashboard.html       # Analytics & industry progress dashboard
-│   ├── explorer.html        # 6 industry guides, comparison & collaboration
-│   └── quiz.html            # 15-question interactive quiz & score breakdown
-│
-└── static/                  # Static assets
-    ├── css/
-    │   └── style.css        # Premium dark glassmorphism stylesheet
-    └── js/
-        ├── main.js          # Password toggle, scroll spy & alerts
-        ├── chatbot.js       # DailyLife AI Gemini assistant client
-        └── quiz.js          # Interactive quiz engine & scoring logic
-```
+|-- backend/                 # Flask application and database code
+|   |-- app.py
+|   |-- config.py
+|   |-- database.py
+|   |-- test_app.py
+|   `-- __init__.py
+|-- frontend/
+|   |-- templates/            # Jinja2 HTML templates
+|   `-- public/               # CSS and browser JavaScript
+|-- vercel.json
+|-- pyproject.toml
+|-- .python-version
+|-- requirements.txt
+|-- .env.example
+`-- .gitignore```
 
 ---
 
 ## 🗄️ 5. Database Schema Design
 
-The SQLite database (`ai_dailylife.db`) contains three relational tables:
+The local SQLite database (`ai_dailylife.db`) and hosted PostgreSQL database contain three relational tables:
 
 ```sql
 -- 1. Users Table
@@ -137,7 +127,10 @@ CREATE TABLE users (
     name TEXT NOT NULL,
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    is_admin BOOLEAN DEFAULT FALSE,
+    auth_provider TEXT,
+    avatar TEXT
 );
 
 -- 2. Quiz Results Table
@@ -223,30 +216,38 @@ PORT=5000
 
 ### Step 5: Initialize the Database
 ```bash
-python database.py
+python -m backend.database
 ```
-*(The tables are also automatically created upon starting `app.py`).*
+*(The tables are also automatically created when starting the backend application.)*
 
 ### Step 6: Run the Automated Unit Tests
 Verify all endpoints, database queries, and session authentication:
 ```bash
-python -m unittest test_app.py
+python -m unittest backend.test_app
 ```
 
 ### Step 7: Launch the Application
 ```bash
-python app.py
+python -m backend.app
 ```
 Open your browser and navigate to:
 ```
 http://127.0.0.1:5000
 ```
 
-### Deploying to Render
+### Deploying to Vercel
 
-This repository includes a `render.yaml` Blueprint with the Python build and Gunicorn start commands. The app uses SQLite and creates its schema automatically. For a new Render Blueprint, provide `ADMIN_PASSWORD` when prompted. For an existing Render Web Service, set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SECRET_KEY` under **Environment**, then redeploy.
+The Flask application and database code live in `backend/`; HTML templates and browser assets live in `frontend/`. `pyproject.toml` points Vercel to `backend.app:app`, and `vercel.json` serves `frontend/public/` as static output while bundling the templates with the function.
 
-The local `ai_dailylife.db` file is ignored by Git and is not copied to Render. Render's free web services use an ephemeral filesystem, so hosted SQLite data can be lost after a restart or deploy. Keep the service's database file under a paid persistent disk if hosted records must persist; otherwise use a managed database for production.
+Local development uses SQLite. Vercel Functions have a read-only filesystem, so hosted login and account data must use PostgreSQL. Create a PostgreSQL database through a Vercel Marketplace provider and set these Project Environment Variables before deployment:
+
+- `DATABASE_URL` (or `POSTGRES_URL`): the provider's PostgreSQL connection string.
+- `SECRET_KEY`: a long, random secret used to sign sessions.
+- `ADMIN_PASSWORD`: the initial administrator password.
+- `ADMIN_EMAIL`: optional; defaults to `team2mcaaids@gmail.com`.
+- `GEMINI_API_KEY`: optional; the assistant uses a built-in fallback without it.
+
+The local `ai_dailylife.db` is ignored by Git and is not copied to Vercel. The hosted PostgreSQL database starts with its own schema and admin account; local user records are not copied automatically.
 
 ---
 
@@ -264,7 +265,7 @@ The local `ai_dailylife.db` file is ignored by Git and is not copied to Render. 
 
 ## 🎓 8. Academic Notes & Demonstrations (MCA Mini Project)
 
-- **Simplicity & Readability:** Clean separation of concerns (Model in `database.py`, Controller in `app.py`, Views in `templates/` and `static/`).
+- **Simplicity & Readability:** Clean separation of concerns (`backend/` contains the app and database, `frontend/` contains templates and browser assets).
 - **Security Best Practices:** Passwords are never stored in plain text; SQL queries utilize parameter substitution (`?`).
 - **Explainability:** All code files include descriptive docstrings and comments explaining foundational concepts for viva/presentation examinations.
 

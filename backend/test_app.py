@@ -13,8 +13,18 @@ Comprehensive test script for AI DailyLife with SQLite:
 
 import unittest
 import os
-from app import app
-from database import get_db, init_db
+
+# Keep the test suite isolated from the developer's SQLite file or hosted DB.
+os.environ['DATABASE_URL'] = ''
+os.environ['POSTGRES_URL'] = ''
+os.environ['DATABASE_PATH'] = ':memory:'
+os.environ.pop('VERCEL', None)
+from dotenv import load_dotenv
+load_dotenv()
+os.environ.setdefault('ADMIN_PASSWORD', 'admin123')
+
+from .app import app
+from .database import get_db, init_db
 
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'team2mcaaids@gmail.com')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'admin123')
@@ -180,25 +190,13 @@ class AIDailyLifeTestCase(unittest.TestCase):
         deleted = db.users.find_one({'_id': student['_id']})
         self.assertIsNone(deleted)
 
-    def test_09_google_auth(self):
-        """Test Google One-Tap / Continue with Google login flow."""
-        db = get_db()
-        db.users.delete_many({'email': 'google.test@gmail.com'})
-
-        # Post to /auth/google
-        resp = self.client.post('/auth/google', data={
-            'name': 'Google Test User',
-            'email': 'google.test@gmail.com',
-            'avatar': 'https://example.com/avatar.jpg'
-        }, follow_redirects=True)
-        self.assertEqual(resp.status_code, 200)
-        self.assertIn(b'AI Application Sectors', resp.data)
-
-        # Verify created in SQLite
-        user = db.users.find_one({'email': 'google.test@gmail.com'})
-        self.assertIsNotNone(user)
-        self.assertEqual(user['name'], 'Google Test User')
-        self.assertEqual(user['auth_provider'], 'google')
+    def test_09_unverified_google_login_is_disabled(self):
+        """Do not create a session from unverified email/name form data."""
+        resp = self.client.post('/auth/google', json={
+            'name': 'Forged User',
+            'email': 'admin@example.com',
+        })
+        self.assertEqual(resp.status_code, 404)
 
 if __name__ == '__main__':
     unittest.main()

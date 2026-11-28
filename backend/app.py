@@ -7,10 +7,16 @@ from flask import (
     url_for, session, flash, jsonify
 )
 from werkzeug.security import generate_password_hash, check_password_hash
-from config import Config
-from database import get_db, init_db
+from .config import Config
+from .database import get_db, init_db
 
-app = Flask(__name__)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+app = Flask(
+    __name__,
+    template_folder=os.path.join(PROJECT_ROOT, 'frontend', 'templates'),
+    static_folder=os.path.join(PROJECT_ROOT, 'frontend', 'public'),
+    static_url_path='',
+)
 app.config.from_object(Config)
 
 # Ensure database tables exist at startup
@@ -19,7 +25,7 @@ init_db()
 
 @app.route('/healthz')
 def health_check():
-    """Report healthy only when the SQLite database is accessible."""
+    """Report healthy only when the configured database is accessible."""
     get_db().command('ping')
     return {'status': 'ok'}, 200
 
@@ -27,11 +33,10 @@ def health_check():
 genai_client = None
 try:
     from google import genai
-    from google.genai import errors as genai_errors
     if Config.GEMINI_API_KEY:
         genai_client = genai.Client(api_key=Config.GEMINI_API_KEY)
 except Exception as e:
-    print(f"GenAI setup notice: {e}")
+    app.logger.warning("GenAI setup unavailable: %s", e)
 
 
 # ==========================================
@@ -100,7 +105,7 @@ def index():
 def login():
     """
     User login route.
-    Validates email/password credentials against SQLite and sets up session.
+    Validates email/password credentials against the configured database.
     """
     if 'user_id' in session:
         return redirect(url_for('dashboard'))
@@ -145,7 +150,7 @@ def login():
 def signup():
     """
     User signup route.
-    Validates input, checks duplicate email, hashes password, and saves to SQLite.
+    Validates input, checks duplicate email, hashes password, and saves the account.
     """
     if 'user_id' in session:
         return redirect(url_for('dashboard'))
@@ -196,60 +201,6 @@ def signup():
         return redirect(url_for('login'))
 
     return render_template('signup.html')
-
-
-@app.route('/auth/google', methods=['GET', 'POST'])
-def auth_google():
-    """
-    Handles Google Authentication.
-    Accepts user details from Google Sign-In, creates/finds the user in SQLite,
-    and seamlessly signs them into the dashboard.
-    """
-    if request.method == 'POST':
-        data = request.get_json(silent=True) or request.form
-        email = data.get('email', '').strip().lower()
-        name = data.get('name', '').strip()
-        avatar = data.get('avatar', '').strip()
-
-        if not email:
-            flash('Google sign-in did not provide an email address.', 'danger')
-            return redirect(url_for('login'))
-
-        db = get_db()
-        user = db.users.find_one({'email': email})
-
-        if not user:
-            import secrets
-            random_pw = secrets.token_hex(16)
-            new_user = {
-                'name': name or email.split('@')[0].capitalize(),
-                'email': email,
-                'password': generate_password_hash(random_pw),
-                'auth_provider': 'google',
-                'avatar': avatar or 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80',
-                'is_admin': False,
-                'created_at': datetime.now(timezone.utc)
-            }
-            res = db.users.insert_one(new_user)
-            user_id = str(res.inserted_id)
-            user_name = new_user['name']
-        else:
-            user_id = str(user['_id'])
-            user_name = user['name']
-
-        # Set Session
-        session.clear()
-        session['user_id'] = user_id
-        session['user_name'] = user_name
-        session['user_email'] = email
-        session['is_admin'] = user.get('is_admin', False) if user else False
-        if avatar:
-            session['user_avatar'] = avatar
-
-        flash(f'Successfully signed in with Google as {user_name}!', 'success')
-        return redirect(url_for('dashboard'))
-
-    return redirect(url_for('login') + '?open_google=1')
 
 
 @app.route('/logout')
@@ -418,13 +369,17 @@ def mark_explored():
 @login_required
 def save_quiz_result():
     """
-    Saves the user's quiz score to the SQLite database.
+    Saves the user's quiz score to the configured database.
     """
     data = request.get_json() or {}
     score = data.get('score')
     total_questions = data.get('total_questions', 15)
 
-    if score is None or not isinstance(score, int):
+    if (
+        not isinstance(score, int) or isinstance(score, bool) or score < 0
+        or not isinstance(total_questions, int) or isinstance(total_questions, bool)
+        or total_questions <= 0 or score > total_questions
+    ):
         return jsonify({'success': False, 'message': 'Invalid score'}), 400
 
     user_id = session.get('user_id')
@@ -511,15 +466,14 @@ def ask_ai():
             'model': model_name
         })
 
-    except Exception as e:
-        error_message = str(e)
-        print(f"Gemini API Error: {error_message}")
+    except Exception:
+        app.logger.exception('Gemini API request failed')
         
         # Provide a graceful explanation rather than a broken page
         friendly_error = (
             "⚠️ **DailyLife AI Assistant Notice**\n\n"
             "We encountered an issue communicating with the Gemini API service. "
-            f"Error details: `{error_message}`\n\n"
+            "The AI assistant is temporarily unavailable.\n\n"
             "**Common solutions:**\n"
             "1. Verify that your `GEMINI_API_KEY` in the `.env` file is valid.\n"
             "2. Ensure you have an active internet connection.\n"
@@ -528,7 +482,7 @@ def ask_ai():
         return jsonify({
             'success': False,
             'error': friendly_error
-        }), 500
+        }), 503
 
 
 # ==========================================
@@ -635,12 +589,14 @@ def admin_dashboard():
         except (TypeError, ValueError):
             quiz_user_id = None
         u = db.users.find_one({'_id': quiz_user_id}) if quiz_user_id is not None else None
+        quiz_total = rq.get('total_questions') or 15
+        quiz_score = rq.get('score') or 0
         recent_quizzes.append({
             'user_name': u['name'] if u else 'Student',
             'user_email': u['email'] if u else 'N/A',
-            'score': rq.get('score', 0),
-            'total_questions': rq.get('total_questions', 15),
-            'percentage': round((rq.get('score', 0) / rq.get('total_questions', 15)) * 100, 1),
+            'score': quiz_score,
+            'total_questions': quiz_total,
+            'percentage': round((quiz_score / quiz_total) * 100, 1),
             'created_at': rq.get('created_at')
         })
 

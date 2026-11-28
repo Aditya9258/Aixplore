@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
 # Load environment variables from .env file if it exists
@@ -8,11 +9,20 @@ class Config:
     """Application configuration class."""
     # Flask Secret Key for session signing
     SECRET_KEY = os.environ.get('SECRET_KEY', 'ai-dailylife-dev-secret-key-2026')
+    IS_VERCEL = bool(os.environ.get('VERCEL'))
+    if IS_VERCEL and not os.environ.get('SECRET_KEY'):
+        raise RuntimeError('Set SECRET_KEY in Vercel Project Environment Variables.')
     
-    # SQLite database file. The project's existing ai_dailylife.db is used by default.
+    # Vercel Functions cannot persist local files, so production uses hosted PostgreSQL.
+    DATABASE_URL = (
+        os.environ.get('DATABASE_URL', '').strip()
+        or os.environ.get('POSTGRES_URL', '').strip()
+    )
+
+    # SQLite remains the zero-setup local development database.
     DATABASE_PATH = os.environ.get(
         'DATABASE_PATH',
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ai_dailylife.db')
+        str(Path(__file__).resolve().parent.parent / 'ai_dailylife.db')
     ).strip()
     
     # Google Gemini API Settings
@@ -22,4 +32,4 @@ class Config:
     # Session Cookie Security
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'
-    SESSION_COOKIE_SECURE = bool(os.environ.get('RENDER'))
+    SESSION_COOKIE_SECURE = IS_VERCEL or bool(os.environ.get('RENDER'))
