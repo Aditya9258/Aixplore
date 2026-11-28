@@ -220,8 +220,8 @@
                             placeholder="Enter your password" 
                             required
                         >
-                        <button type="button" class="auth-toggle-pwd" id="togglePasswordBtn" title="Toggle password visibility">
-                            <i class="fa-regular fa-eye-slash" id="passwordIcon"></i>
+                        <button type="button" class="auth-toggle-pwd" id="togglePasswordBtn" title="Show password" aria-label="Show password" aria-pressed="false">
+                            <i class="fa-regular fa-eye" id="passwordIcon" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
@@ -252,22 +252,4 @@
     </div>
 
 </div>
-{% endblock %}
-
-{% block extra_js %}
-<script>
-    // Show/Hide Password Toggle
-    const toggleBtn = document.getElementById('togglePasswordBtn');
-    const passwordInput = document.getElementById('password');
-    const passwordIcon = document.getElementById('passwordIcon');
-
-    if (toggleBtn && passwordInput && passwordIcon) {
-        toggleBtn.addEventListener('click', () => {
-            const isPassword = passwordInput.type === 'password';
-            passwordInput.type = isPassword ? 'text' : 'password';
-            passwordIcon.classList.toggle('fa-eye', isPassword);
-            passwordIcon.classList.toggle('fa-eye-slash', !isPassword);
-        });
-    }
-</script>
 {% endblock %}

@@ -57,15 +57,13 @@ function setupPasswordToggle(inputId, toggleBtnId, iconId) {
     if (input && btn && icon) {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                input.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
+            const showPassword = input.type === 'password';
+            input.type = showPassword ? 'text' : 'password';
+            icon.classList.toggle('fa-eye', !showPassword);
+            icon.classList.toggle('fa-eye-slash', showPassword);
+            btn.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+            btn.setAttribute('title', showPassword ? 'Hide password' : 'Show password');
+            btn.setAttribute('aria-pressed', String(showPassword));
         });
     }
 }

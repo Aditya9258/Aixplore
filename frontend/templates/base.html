@@ -14,7 +14,7 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=5">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
@@ -59,10 +59,10 @@
             </ul>
 
             <div class="nav-user">
-                <div class="user-badge">
+                <a href="{{ url_for('profile') }}" class="user-badge" title="View your profile" aria-label="View profile for {{ current_user.name }}">
                     <i class="fa-solid fa-user-circle"></i>
                     <span>{{ current_user.name }}</span>
-                </div>
+                </a>
                 <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm" title="Log Out">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
                 </a>
@@ -83,7 +83,7 @@
     </nav>
     {% endblock %}
 
-    {% set breadcrumb_labels = {'dashboard': 'Dashboard', 'explorer': 'AI Explorer', 'quiz': 'Knowledge Quiz', 'admin_dashboard': 'Admin Panel'} %}
+    {% set breadcrumb_labels = {'dashboard': 'Dashboard', 'explorer': 'AI Explorer', 'quiz': 'Knowledge Quiz', 'profile': 'My Profile', 'admin_dashboard': 'Admin Panel'} %}
     {% if current_user and request.endpoint in breadcrumb_labels %}
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <ol>
@@ -168,7 +168,7 @@
     {% endblock %}
 
     <!-- Main JavaScript files -->
-    <script src="{{ url_for('static', filename='js/main.js') }}?v=2"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=3"></script>
     <script src="{{ url_for('static', filename='js/chatbot.js') }}?v=2"></script>
     {% block extra_js %}{% endblock %}
 </body>

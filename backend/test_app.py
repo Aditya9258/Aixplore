@@ -81,6 +81,10 @@ class AIDailyLifeTestCase(unittest.TestCase):
         self.assertEqual(unauth_resp.status_code, 302)
         self.assertIn('/login', unauth_resp.headers['Location'])
 
+        unauth_profile = self.client.get('/profile', follow_redirects=False)
+        self.assertEqual(unauth_profile.status_code, 302)
+        self.assertIn('/login', unauth_profile.headers['Location'])
+
         # Valid login
         login_resp = self.client.post('/login', data={
             'email': 'test_student@example.com',
@@ -88,6 +92,13 @@ class AIDailyLifeTestCase(unittest.TestCase):
         }, follow_redirects=True)
         self.assertEqual(login_resp.status_code, 200)
         self.assertIn(b'Welcome back', login_resp.data)
+
+        profile_resp = self.client.get('/profile')
+        self.assertEqual(profile_resp.status_code, 200)
+        self.assertIn(b'Personal details', profile_resp.data)
+        self.assertIn(b'Test Student', profile_resp.data)
+        self.assertIn(b'test_student@example.com', profile_resp.data)
+        self.assertNotIn(b'password123', profile_resp.data)
 
         # Authenticated access to dashboard
         dash_resp = self.client.get('/dashboard')

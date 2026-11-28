@@ -215,6 +215,40 @@ def logout():
 # Main Application Pages (Protected)
 # ==========================================
 
+@app.route('/profile')
+@login_required
+def profile():
+    """Show the signed-in user's own account details."""
+    email = (session.get('user_email') or '').strip().lower()
+    user = get_db().users.find_one({'email': email}) if email else None
+    if not user:
+        session.clear()
+        flash('Your account could not be found. Please log in again.', 'warning')
+        return redirect(url_for('login'))
+
+    created_at = user.get('created_at')
+    if isinstance(created_at, datetime):
+        joined_date = created_at.strftime('%B %d, %Y')
+    elif created_at:
+        try:
+            joined_date = datetime.fromisoformat(str(created_at).replace('Z', '+00:00')).strftime('%B %d, %Y')
+        except ValueError:
+            joined_date = str(created_at)
+    else:
+        joined_date = 'Not available'
+
+    return render_template(
+        'profile.html',
+        profile_user={
+            'name': user.get('name') or session.get('user_name') or 'User',
+            'email': user.get('email') or email,
+            'role': 'Administrator' if user.get('is_admin') else 'Student',
+            'auth_method': user.get('auth_provider') or 'Email and password',
+            'joined_date': joined_date,
+        },
+    )
+
+
 @app.route('/dashboard')
 @login_required
 def dashboard():
