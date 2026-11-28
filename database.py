@@ -30,47 +30,54 @@ def init_db():
     - quiz_results: index on user_id
     - admin account: seeded if not already present
     """
-    try:
-        db = get_db()
-        # 1. users unique index on email
-        db.users.create_index([('email', ASCENDING)], unique=True)
+    admin_email = os.environ.get('ADMIN_EMAIL', '').strip().lower()
+    admin_password = os.environ.get('ADMIN_PASSWORD', '')
+    mongo_uri = os.environ.get('MONGO_URI', '').strip()
+    if not admin_email or not admin_password:
+        raise RuntimeError('Set ADMIN_EMAIL and ADMIN_PASSWORD in the environment.')
+    if not mongo_uri:
+        raise RuntimeError('Set MONGO_URI to a reachable MongoDB connection string.')
 
-        # 2. explored_industries unique compound index
-        db.explored_industries.create_index(
-            [('user_id', ASCENDING), ('industry_name', ASCENDING)],
-            unique=True
-        )
+    db = get_db()
+    # Fail during startup with a useful log if Render has no reachable database.
+    db.command('ping')
 
-        # 3. quiz_results index for user queries
-        db.quiz_results.create_index([('user_id', ASCENDING)])
+    # 1. users unique index on email
+    db.users.create_index([('email', ASCENDING)], unique=True)
 
-        # 4. Default admin account setup
-        admin_email = os.environ.get('ADMIN_EMAIL', 'admin@dailylife.ai').strip().lower()
-        admin_password = os.environ.get('ADMIN_PASSWORD', 'admin123')
-        admin_user = db.users.find_one({'email': admin_email})
-        if not admin_user:
-            # Migrate the seeded default account when its configured email changes.
-            admin_user = db.users.find_one({'email': 'admin@dailylife.ai', 'is_admin': True})
-        if admin_user:
-            db.users.update_one(
-                {'_id': admin_user['_id']},
-                {'$set': {
-                    'name': 'System Administrator',
-                    'email': admin_email,
-                    'password': generate_password_hash(admin_password),
-                    'is_admin': True,
-                }}
-            )
-        else:
-            db.users.insert_one({
+    # 2. explored_industries unique compound index
+    db.explored_industries.create_index(
+        [('user_id', ASCENDING), ('industry_name', ASCENDING)],
+        unique=True
+    )
+
+    # 3. quiz_results index for user queries
+    db.quiz_results.create_index([('user_id', ASCENDING)])
+
+    # 4. Provision the admin from environment variables. Never seed a public
+    # default password into a deployed database.
+    admin_user = db.users.find_one({'email': admin_email})
+    if not admin_user:
+        # Migrate the old demo admin once when moving to a configured email.
+        admin_user = db.users.find_one({'email': 'admin@dailylife.ai', 'is_admin': True})
+    if admin_user:
+        db.users.update_one(
+            {'_id': admin_user['_id']},
+            {'$set': {
                 'name': 'System Administrator',
                 'email': admin_email,
                 'password': generate_password_hash(admin_password),
                 'is_admin': True,
-                'created_at': datetime.now(timezone.utc)
-            })
-            print(f"Default admin account initialized: {admin_email}")
+            }}
+        )
+    else:
+        db.users.insert_one({
+            'name': 'System Administrator',
+            'email': admin_email,
+            'password': generate_password_hash(admin_password),
+            'is_admin': True,
+            'created_at': datetime.now(timezone.utc)
+        })
+        print(f"Administrator account initialized: {admin_email}")
 
-        print("MongoDB initialized and indexes verified successfully.")
-    except Exception as e:
-        print(f"MongoDB initialization notice: {e}")
+    print("MongoDB initialized and indexes verified successfully.")

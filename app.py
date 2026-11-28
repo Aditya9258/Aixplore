@@ -18,6 +18,13 @@ app.config.from_object(Config)
 # Ensure database tables exist at startup
 init_db()
 
+
+@app.route('/healthz')
+def health_check():
+    """Report healthy only when the backing MongoDB is reachable."""
+    get_db().command('ping')
+    return {'status': 'ok'}, 200
+
 # Optional Google Gen AI SDK import
 genai_client = None
 try:
