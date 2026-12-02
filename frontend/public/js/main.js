@@ -28,12 +28,17 @@ function setupThemeToggle() {
     const button = document.getElementById('themeToggle');
     if (!button) return;
 
+    const SUN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
     const updateButton = () => {
         const light = document.documentElement.dataset.theme === 'light';
         button.setAttribute('aria-pressed', String(light));
         button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-        button.querySelector('i').className = `fa-solid ${light ? 'fa-moon' : 'fa-sun'}`;
-        button.querySelector('span').textContent = light ? 'Dark mode' : 'Light mode';
+        const iconEl = button.querySelector('i');
+        if (iconEl) iconEl.innerHTML = light ? MOON_SVG : SUN_SVG;
+        const labelEl = button.querySelector('span');
+        if (labelEl) labelEl.textContent = light ? 'Dark mode' : 'Light mode';
     };
 
     updateButton();
@@ -59,8 +64,7 @@ function setupPasswordToggle(inputId, toggleBtnId, iconId) {
             e.preventDefault();
             const showPassword = input.type === 'password';
             input.type = showPassword ? 'text' : 'password';
-            icon.classList.toggle('fa-eye', !showPassword);
-            icon.classList.toggle('fa-eye-slash', showPassword);
+            icon.textContent = showPassword ? 'Hide' : 'Show';
             btn.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
             btn.setAttribute('title', showPassword ? 'Hide password' : 'Show password');
             btn.setAttribute('aria-pressed', String(showPassword));
@@ -75,11 +79,14 @@ function setupScrollSpy() {
     const navButtons = document.querySelectorAll('.industry-nav-btn');
     if (!navButtons.length) return;
 
-    window.addEventListener('scroll', () => {
-        const scrollPosition = window.scrollY + 120;
+    const updateActive = () => {
+        const navbarHeight = document.getElementById('mainNavbar')?.offsetHeight || 0;
+        const explorerBarHeight = document.getElementById('explorerNavBar')?.offsetHeight || 0;
+        const scrollPosition = window.scrollY + navbarHeight + explorerBarHeight + 48;
         const sections = document.querySelectorAll('.industry-detail-block, .comparison-section, .collaboration-section');
 
         sections.forEach(section => {
+            if (section.hidden) return;
             const top = section.offsetTop;
             const height = section.offsetHeight;
             const id = section.getAttribute('id');
@@ -93,7 +100,13 @@ function setupScrollSpy() {
                 });
             }
         });
-    });
+    };
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    if (window.__aiDailyLifeLenis) {
+        window.__aiDailyLifeLenis.on('scroll', updateActive);
+    }
+    updateActive();
 }
 
 function setupComparisonExport() {

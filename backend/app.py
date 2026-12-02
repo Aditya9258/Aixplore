@@ -95,10 +95,10 @@ def inject_user():
 
 @app.route('/')
 def index():
-    """Home landing page or redirect to dashboard/login."""
+    """Public landing page for guests; redirects signed-in users to dashboard."""
     if 'user_id' in session:
         return redirect(url_for('dashboard'))
-    return redirect(url_for('login'))
+    return render_template('home.html')
 
 
 @app.route('/login', methods=['GET', 'POST'])

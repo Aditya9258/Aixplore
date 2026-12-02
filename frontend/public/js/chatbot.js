@@ -15,15 +15,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!chatToggleBtn || !chatWindow || !chatForm) return;
 
     // Toggle Chat Window Open / Close
+    const syncLenisChatState = () => {
+        const lenis = window.__aiDailyLifeLenis;
+        if (!lenis) return;
+        if (chatWindow.classList.contains('open')) lenis.stop();
+        else lenis.start();
+    };
+
     chatToggleBtn.addEventListener('click', () => {
         chatWindow.classList.toggle('open');
+        syncLenisChatState();
         if (chatWindow.classList.contains('open')) {
+            if (window.aiDailyLifeAnimations?.animateChatOpen) {
+                window.aiDailyLifeAnimations.animateChatOpen(chatWindow);
+            }
             chatInput.focus();
         }
     });
 
     chatCloseBtn.addEventListener('click', () => {
         chatWindow.classList.remove('open');
+        syncLenisChatState();
     });
 
     // Close when clicking outside chat window on larger screens
@@ -32,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // keep open if user is typing or clicked dashboard open button
             if (!e.target.closest('#openAssistantQuickBtn')) {
                 chatWindow.classList.remove('open');
+                syncLenisChatState();
             }
         }
     });
@@ -90,9 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const avatar = document.createElement('div');
         avatar.className = 'msg-avatar';
-        avatar.innerHTML = sender === 'bot' 
-            ? '<i class="fa-solid fa-robot"></i>' 
-            : '<i class="fa-solid fa-user"></i>';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.innerHTML = sender === 'bot'
+            ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/></svg>'
+            : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>';
 
         const bubble = document.createElement('div');
         bubble.className = 'msg-bubble';
@@ -108,6 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
         msgDiv.appendChild(avatar);
         msgDiv.appendChild(bubble);
         chatMessages.appendChild(msgDiv);
+        if (window.aiDailyLifeAnimations?.animateChatMessage) {
+            window.aiDailyLifeAnimations.animateChatMessage(msgDiv);
+        }
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
@@ -120,7 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const avatar = document.createElement('div');
         avatar.className = 'msg-avatar';
-        avatar.innerHTML = '<i class="fa-solid fa-robot"></i>';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/></svg>';
 
         const bubble = document.createElement('div');
         bubble.className = 'msg-bubble';

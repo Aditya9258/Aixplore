@@ -3,79 +3,36 @@
 {% block title %}Administrator Login – AI DailyLife{% endblock %}
 
 {% block content %}
-<div class="auth-container glass-panel">
+<div class="auth-container">
     <div class="auth-header">
-        <div class="brand-icon" style="margin: 0 auto 1rem; width: 52px; height: 52px; font-size: 1.5rem; background: linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.4)); border: 1px solid var(--primary-accent);">
-            <i class="fa-solid fa-shield-halved" style="color: var(--primary-accent);"></i>
-        </div>
+        <p class="eyebrow">Restricted Access</p>
         <h1>Administrator Portal</h1>
-        <p>Access the control panel to view registered students, analytics, and metrics.</p>
+        <p>Sign in with administrator credentials to view registered students, quiz metrics, and sector analytics.</p>
     </div>
 
     <form method="POST" action="{{ url_for('admin_login') }}" novalidate>
-        <!-- Email Input -->
         <div class="form-group">
             <label for="email">Admin Email</label>
             <div class="form-input-wrapper">
-                <i class="fa-solid fa-envelope input-icon"></i>
-                <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    class="form-control" 
-                    placeholder="Admin email"
-                    value="{{ email or '' }}"
-                    required 
-                    autofocus
-                >
+                <input type="email" id="email" name="email" class="form-control" placeholder="Admin email" value="{{ email or '' }}" required autofocus>
             </div>
         </div>
 
-        <!-- Password Input -->
         <div class="form-group">
             <label for="password">Password</label>
             <div class="form-input-wrapper">
-                <i class="fa-solid fa-lock input-icon"></i>
-                <input 
-                    type="password" 
-                    id="password" 
-                    name="password" 
-                    class="form-control" 
-                    placeholder="Enter admin password" 
-                    required
-                >
-                <button type="button" class="toggle-password" id="togglePasswordBtn" title="Show/Hide Password">
-                    <i class="fa-solid fa-eye" id="passwordIcon"></i>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Enter admin password" required>
+                <button type="button" class="toggle-password" id="togglePasswordBtn" title="Show password" aria-label="Show password" aria-pressed="false">
+                    <i id="passwordIcon" aria-hidden="true">Show</i>
                 </button>
             </div>
         </div>
 
-        <!-- Submit Button -->
-        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.25rem;">
-            <i class="fa-solid fa-shield-halved"></i> Enter Admin Panel
-        </button>
+        <button type="submit" class="btn btn-primary btn-block">Enter Admin Panel &rarr;</button>
     </form>
 
-    <div class="auth-footer" style="margin-top: 1.5rem; text-align: center;">
+    <div class="auth-footer">
         <p>Not an administrator? <a href="{{ url_for('login') }}">Go to Student Login</a></p>
     </div>
 </div>
-{% endblock %}
-
-{% block extra_js %}
-<script>
-    // Password visibility toggle
-    const toggleBtn = document.getElementById('togglePasswordBtn');
-    const passwordInput = document.getElementById('password');
-    const passwordIcon = document.getElementById('passwordIcon');
-
-    if (toggleBtn && passwordInput && passwordIcon) {
-        toggleBtn.addEventListener('click', () => {
-            const isPassword = passwordInput.type === 'password';
-            passwordInput.type = isPassword ? 'text' : 'password';
-            passwordIcon.classList.toggle('fa-eye', !isPassword);
-            passwordIcon.classList.toggle('fa-eye-slash', isPassword);
-        });
-    }
-</script>
 {% endblock %}

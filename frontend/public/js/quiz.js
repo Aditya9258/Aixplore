@@ -260,7 +260,7 @@ function renderQuestion(index) {
     const categoryBadge = document.getElementById('questionCategory');
     const questionText = document.getElementById('questionText');
     if (categoryBadge) {
-        categoryBadge.innerHTML = `<i class="fa-solid fa-tag"></i> ${q.category}`;
+        categoryBadge.textContent = q.category;
     }
     if (questionText) {
         questionText.textContent = q.question;
@@ -321,8 +321,11 @@ function renderQuestion(index) {
     if (nextBtn) {
         nextBtn.disabled = (userAnswers[index] === null);
         nextBtn.innerHTML = (index === total - 1) 
-            ? 'Complete Quiz <i class="fa-solid fa-flag-checkered"></i>' 
-            : 'Next <i class="fa-solid fa-arrow-right"></i>';
+            ? 'Complete Quiz &rarr;' 
+            : 'Next &rarr;';
+    }
+    if (window.aiDailyLifeAnimations?.animateQuizQuestion) {
+        window.aiDailyLifeAnimations.animateQuizQuestion();
     }
 }
 
@@ -362,7 +365,7 @@ function showFeedback(qIndex) {
         feedbackBox.className = 'quiz-feedback-box alert alert-success';
         feedbackBox.innerHTML = `
             <div>
-                <strong><i class="fa-solid fa-circle-check"></i> Correct!</strong><br>
+                <strong>&#10003; Correct!</strong><br>
                 ${q.explanation}
             </div>
         `;
@@ -370,11 +373,14 @@ function showFeedback(qIndex) {
         feedbackBox.className = 'quiz-feedback-box alert alert-danger';
         feedbackBox.innerHTML = `
             <div>
-                <strong><i class="fa-solid fa-circle-xmark"></i> Incorrect.</strong><br>
+                <strong>&#10005; Incorrect.</strong><br>
                 Correct answer is: <em>${q.options[q.correct]}</em>.<br>
                 ${q.explanation}
             </div>
         `;
+    }
+    if (window.aiDailyLifeAnimations?.animateQuizFeedback) {
+        window.aiDailyLifeAnimations.animateQuizFeedback(feedbackBox, isCorrect);
     }
 }
 
@@ -408,17 +414,21 @@ async function finishQuiz() {
     const resultSub = document.getElementById('resultSubtext');
 
     if (percentage >= 80) {
-        resultMsg.textContent = "🏆 Outstanding Performance!";
-        resultMsg.style.color = "#34D399";
+        resultMsg.textContent = "Outstanding Performance";
+        resultMsg.style.color = "var(--success)";
         resultSub.textContent = `You scored ${percentage}%. You have an exceptional grasp of AI technologies and industry applications.`;
     } else if (percentage >= 50) {
-        resultMsg.textContent = "👍 Good Effort!";
-        resultMsg.style.color = "#60A5FA";
+        resultMsg.textContent = "Good Effort";
+        resultMsg.style.color = "var(--info)";
         resultSub.textContent = `You scored ${percentage}%. You understand the core fundamentals well. Review the breakdown to master edge cases.`;
     } else {
-        resultMsg.textContent = "📚 Keep Learning!";
-        resultMsg.style.color = "#F87171";
+        resultMsg.textContent = "Keep Learning";
+        resultMsg.style.color = "var(--danger)";
         resultSub.textContent = `You scored ${percentage}%. Revisit the AI Applications Explorer sections to strengthen your concepts.`;
+    }
+
+    if (window.aiDailyLifeAnimations?.animateQuizResult) {
+        window.aiDailyLifeAnimations.animateQuizResult(score, total);
     }
 
     // 4. Populate Summary Breakdown Table
@@ -434,12 +444,12 @@ async function finishQuiz() {
         row.innerHTML = `
             <td><strong>#${idx + 1}</strong></td>
             <td><strong>[${q.category}]</strong> ${q.question}</td>
-            <td style="color: ${isCorrect ? '#34D399' : '#F87171'};">${userOpt}</td>
-            <td style="color: #34D399;">${correctOpt}</td>
+            <td style="color: ${isCorrect ? 'var(--success)' : 'var(--danger)'};">${userOpt}</td>
+            <td style="color: var(--success);">${correctOpt}</td>
             <td>
                 ${isCorrect 
-                    ? '<span class="status-pill explored"><i class="fa-solid fa-check"></i> Correct</span>' 
-                    : '<span class="status-pill" style="color:#F87171; background:rgba(239,68,68,0.15);"><i class="fa-solid fa-xmark"></i> Wrong</span>'}
+                    ? '<span class="status-pill explored">&#10003; Correct</span>' 
+                    : '<span class="status-pill" style="color:var(--danger); background:var(--danger-bg); border-color:var(--danger);">&#10005; Wrong</span>'}
             </td>
         `;
         tableBody.appendChild(row);

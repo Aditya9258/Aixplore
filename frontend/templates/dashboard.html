@@ -5,120 +5,116 @@
 {% block content %}
 <div class="dashboard-wrapper">
 
-    <!-- Welcome Banner -->
-    <div class="welcome-banner glass-panel">
+    <!-- Asymmetric Editorial Hero + Hero Stat -->
+    <section class="dashboard-hero">
         <div class="banner-content">
-            <span class="user-greeting-badge">
-                <i class="fa-solid fa-sparkles"></i> Welcome back, {{ current_user.name if current_user else 'Student' }}
-            </span>
-            <h1 class="banner-title">AI in Daily Life & Industry Sectors</h1>
+            <p class="eyebrow">Welcome back, {{ current_user.name if current_user else 'Student' }}</p>
+            <h1 class="banner-title">AI in Daily Life &amp; Industry Sectors</h1>
             <p class="banner-subtitle">
-                Track your exploration across major industries, review foundational AI concepts, test your understanding with assessments, and interact with the AI tutor.
+                Track your exploration across six major industries, review foundational AI paradigms, test your understanding, and consult the AI tutor.
             </p>
-        </div>
-        <div class="banner-action">
-            <button id="openAssistantQuickBtn" class="btn btn-primary">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Ask DailyLife AI
+            <button id="openAssistantQuickBtn" type="button" class="btn btn-primary">
+                Ask DailyLife AI &rarr;
             </button>
         </div>
-    </div>
 
-    <!-- Quick Stats Row -->
-    <div class="stats-overview">
-        <!-- Stat 1: Explored Sectors -->
-        <div class="stat-card glass-panel">
-            <div class="stat-icon purple">
-                <i class="fa-solid fa-compass"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ total_explored }} / 6</h3>
-                <p>Industries Explored</p>
-            </div>
+        <div class="hero-stat-bento">
+            <span class="stat-tile-label">Industries Explored</span>
+            <div class="hero-stat-value" data-count-target="{{ total_explored }}" data-count-suffix=" / 6">{{ total_explored }} <span>/ 6</span></div>
+            <a href="{{ url_for('explorer') }}" class="btn btn-secondary btn-sm">Open AI Explorer &rarr;</a>
+        </div>
+    </section>
+
+    <!-- Bento Stats Row -->
+    <section class="stats-bento-row" aria-label="Learning statistics">
+        <div class="stat-tile">
+            <span class="stat-tile-label">Quiz Attempts Completed</span>
+            <div class="stat-tile-num" data-count-target="{{ total_quiz_attempts }}">{{ total_quiz_attempts }}</div>
         </div>
 
-        <!-- Stat 2: Total Quizzes -->
-        <div class="stat-card glass-panel">
-            <div class="stat-icon blue">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ total_quiz_attempts }}</h3>
-                <p>Quiz Attempts Completed</p>
-            </div>
+        <div class="stat-tile">
+            <span class="stat-tile-label">Top Quiz Score</span>
+            <div class="stat-tile-num" data-count-target="{{ highest_score }}" data-count-suffix=" / {{ total_questions }}">{{ highest_score }} / {{ total_questions }}</div>
         </div>
 
-        <!-- Stat 3: Highest Quiz Score -->
-        <div class="stat-card glass-panel">
-            <div class="stat-icon green">
-                <i class="fa-solid fa-chart-line"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ highest_score }} / {{ total_questions }}</h3>
-                <p>Top Quiz Score</p>
+        <div class="stat-tile">
+            <span class="stat-tile-label">Latest Assessment</span>
+            <div class="stat-tile-num">
+                {% if latest_quiz %}{{ latest_quiz.score }} / {{ latest_quiz.total_questions }}{% else %}—{% endif %}
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Industry Exploration Cards -->
-    <div class="section-header">
-        <div>
-            <h2 class="section-title">AI Application Sectors</h2>
-            <p class="section-subtitle">Select an industry to study real-world AI architectures, algorithms, benefits and human collaboration.</p>
-        </div>
-        <div>
-            <a href="{{ url_for('explorer') }}" class="btn btn-sm btn-outline-primary">
-                View All in Explorer <i class="fa-solid fa-arrow-right"></i>
-            </a>
+    <!-- Slim Sector Marquee -->
+    <div class="sector-marquee" aria-hidden="true">
+        <div class="sector-marquee-track">
+            {% for _ in range(2) %}
+                {% for item in industries %}
+                <span class="sector-marquee-item">
+                    <span class="sector-marquee-dot"></span>
+                    <span>0{{ loop.index }} {{ item.name }}</span>
+                </span>
+                {% endfor %}
+            {% endfor %}
         </div>
     </div>
 
-    <div class="industries-grid">
-        {% for item in industries %}
-        <div class="industry-card glass-panel">
-            <div>
-                <div class="industry-card-header">
-                    <div class="industry-icon-wrapper">
-                        {% if item.icon == 'graduation-cap' %}
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        {% elif item.icon == 'hospital' %}
-                            <i class="fa-solid fa-hospital"></i>
-                        {% elif item.icon == 'university' %}
-                            <i class="fa-solid fa-building-columns"></i>
-                        {% elif item.icon == 'car' %}
-                            <i class="fa-solid fa-car"></i>
-                        {% elif item.icon == 'film' %}
-                            <i class="fa-solid fa-film"></i>
-                        {% elif item.icon == 'code' %}
-                            <i class="fa-solid fa-code"></i>
-                        {% endif %}
-                    </div>
-
+    <!-- Editorial Sector Index Rows / Pinned Flying Card Stack -->
+    <section aria-labelledby="sectors-heading" class="card-stack-section" data-card-stack data-stack-distance="0.8" data-stack-rotation="10" data-stack-offset-y="20">
+        <div class="card-stack-layout">
+            <div class="card-stack-sidebar">
+                <div class="section-header">
                     <div>
-                        {% if item.explored %}
-                            <span class="status-pill explored"><i class="fa-solid fa-check"></i> Explored</span>
-                        {% else %}
-                            <span class="status-pill">Pending</span>
-                        {% endif %}
+                        <h2 id="sectors-heading" class="section-title">AI Application Sectors</h2>
+                        <p class="section-subtitle">Select an industry to study real-world AI architectures, algorithms, benefits, and human collaboration.</p>
                     </div>
+                    <a href="{{ url_for('explorer') }}" class="btn btn-sm btn-outline-primary">
+                        View All in Explorer &rarr;
+                    </a>
                 </div>
 
-                <div class="industry-card-body">
-                    <h3>{{ item.name }}</h3>
-                    <p>{{ item.description }}</p>
+                <!-- Supporting UI (visible only when .is-stack is active) -->
+                <div class="card-stack-hud" aria-live="polite">
+                    <div class="card-stack-hud-top">
+                        <span class="card-stack-counter" data-stack-counter>01 / 0{{ industries|length }}</span>
+                        <span class="card-stack-current" data-stack-current>{{ industries[0].name if industries else '' }}</span>
+                    </div>
+                    <div class="card-stack-progress-track" aria-hidden="true">
+                        <div class="card-stack-progress-fill" data-stack-progress></div>
+                    </div>
+                    <div class="card-stack-dots" data-stack-dots role="tablist" aria-label="Sector cards navigation"></div>
                 </div>
             </div>
 
-            <div>
-                <a href="{{ url_for('explorer') }}#sector-{{ item.id }}" class="btn btn-secondary btn-sm" style="width: 100%;">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore {{ item.name }}
-                </a>
+            <div class="card-stack-stage" role="region" aria-label="AI Application Sectors Card Stack">
+                <div class="sector-rows-list" data-stack-list>
+                    {% for item in industries %}
+                    <article class="sector-row-item" data-stack-card data-stack-title="{{ item.name }}" data-lenis-prevent>
+                        <div class="card-stack-dim" data-stack-dim aria-hidden="true"></div>
+                        <div class="sector-numeral">0{{ loop.index }}</div>
+                        <div class="sector-row-title">
+                            <h3>{{ item.name }}</h3>
+                            {% if item.explored %}
+                                <span class="status-pill explored">Explored &#10003;</span>
+                            {% else %}
+                                <span class="status-pill">Pending</span>
+                            {% endif %}
+                        </div>
+                        <p class="sector-row-desc">{{ item.description }}</p>
+                        <div class="sector-row-action">
+                            <a href="{{ url_for('explorer') }}#sector-{{ item.id }}" class="btn btn-secondary btn-sm">
+                                Explore {{ item.name }} &rarr;
+                            </a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
             </div>
         </div>
-        {% endfor %}
-    </div>
+    </section>
 
     <!-- Core Conceptual Pillars -->
-    <div class="comparison-section">
+    <section class="comparison-section">
         <div class="section-header">
             <div>
                 <h2 class="section-title">Core Conceptual Pillars</h2>
@@ -126,52 +122,46 @@
             </div>
         </div>
 
-        <div class="comparison-grid">
-            <div class="comparison-card glass-panel">
-                <span class="comp-badge trad">Foundations</span>
-                <h3 style="margin-bottom: 0.5rem;">Traditional vs Automation vs AI</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
-                    Learn how hardcoded rule-engines differ from workflow scripts and modern statistical machine learning models.
-                </p>
-                <a href="{{ url_for('explorer') }}#comparison-section" class="btn btn-sm btn-outline-primary">
-                    Review Comparison Table
-                </a>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div>
+                    <span class="comp-badge">Foundations</span>
+                    <h3>Traditional vs Automation vs AI</h3>
+                    <p>Learn how hardcoded rule-engines differ from workflow scripts and statistical machine learning models.</p>
+                </div>
+                <a href="{{ url_for('explorer') }}#comparison-section" class="btn btn-sm btn-outline-primary">Review Comparison Table</a>
             </div>
 
-            <div class="comparison-card glass-panel highlight">
-                <span class="comp-badge ai">Synergy & Ethics</span>
-                <h3 style="margin-bottom: 0.5rem;">Human + AI Collaboration</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
-                    Discover the Human-in-the-Loop paradigm: AI provides speed and synthesis, humans provide context and ethics.
-                </p>
-                <a href="{{ url_for('explorer') }}#collaboration-section" class="btn btn-sm btn-primary">
-                    View Collaboration Framework
-                </a>
+            <div class="pillar-card featured">
+                <div>
+                    <span class="comp-badge">Synergy &amp; Ethics</span>
+                    <h3>Human + AI Collaboration</h3>
+                    <p>Discover the Human-in-the-Loop paradigm: AI provides speed and synthesis, humans provide context and ethics.</p>
+                </div>
+                <a href="{{ url_for('explorer') }}#collaboration-section" class="btn btn-sm btn-primary">View Collaboration Framework</a>
             </div>
 
-            <div class="comparison-card glass-panel">
-                <span class="comp-badge auto">Self Assessment</span>
-                <h3 style="margin-bottom: 0.5rem;">15-Question Quiz</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
-                    Test your understanding with instant feedback, categorized questions, and automatic grade tracking.
-                </p>
-                <a href="{{ url_for('quiz') }}" class="btn btn-sm btn-secondary">
-                    Launch Quiz
-                </a>
+            <div class="pillar-card">
+                <div>
+                    <span class="comp-badge">Self Assessment</span>
+                    <h3>15-Question Quiz</h3>
+                    <p>Test your understanding with instant feedback, categorized questions, and automatic grade tracking.</p>
+                </div>
+                <a href="{{ url_for('quiz') }}" class="btn btn-sm btn-secondary">Launch Quiz</a>
             </div>
         </div>
-    </div>
+    </section>
 
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    // Quick shortcut button on dashboard to trigger chatbot drawer
     document.getElementById('openAssistantQuickBtn')?.addEventListener('click', () => {
         const chatWindow = document.getElementById('chatWindow');
         if (chatWindow) {
             chatWindow.classList.add('open');
+            if (window.__aiDailyLifeLenis) window.__aiDailyLifeLenis.stop();
             document.getElementById('chatInput')?.focus();
         }
     });

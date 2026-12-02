@@ -3,79 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}AI DailyLife – AI Applications Explorer{% endblock %}</title>
+    <title>{% block title %}AIXPLORE – AI Applications Explorer{% endblock %}</title>
     <script>
-        try { if (localStorage.getItem('ai-dailylife-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (_) {}
+        document.documentElement.classList.add('js');
+        try {
+            if (localStorage.getItem('ai-dailylife-theme') === 'light') document.documentElement.dataset.theme = 'light';
+            if (sessionStorage.getItem('aixplore-internal-nav') === '1') {
+                document.documentElement.classList.add('preloader-done');
+                sessionStorage.removeItem('aixplore-internal-nav');
+            }
+        } catch (_) {}
     </script>
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=7">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
+    <!-- Website Opening Loading Animation (First Visit per Session) -->
+    <div id="sitePreloader" class="site-preloader" aria-hidden="true">
+        <div class="preloader-inner">
+            <div class="preloader-top">
+                <span class="brand-mark">AX</span>
+                <span class="eyebrow">Initializing Experience</span>
+            </div>
+            <div class="preloader-title">AI<em>XPLORE</em></div>
+            <div class="preloader-bar-wrap">
+                <div class="preloader-bar" id="preloaderBar"></div>
+            </div>
+            <div class="preloader-meta">
+                <span>06 INDUSTRIES · PARADIGMS · QUIZ</span>
+                <span id="preloaderPct">00%</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        setTimeout(function () {
+            document.documentElement.classList.add('preloader-done');
+            var p = document.getElementById('sitePreloader');
+            if (p) p.style.display = 'none';
+        }, 2800);
+    </script>
 
-    <!-- Header Navigation -->
+    <div class="page-transition-curtain" id="pageCurtain" aria-hidden="true"></div>
+
     {% block navbar %}
-    <nav class="navbar">
+    <nav class="navbar" id="mainNavbar">
         <div class="nav-container">
-            <a href="{% if current_user %}{{ url_for('dashboard') }}{% else %}{{ url_for('login') }}{% endif %}" class="nav-brand">
-                <div class="brand-icon">
-                    <i class="fa-solid fa-brain"></i>
-                </div>
-                <div class="brand-title">
-                    AI <span>DailyLife</span>
-                </div>
+            <a href="{% if current_user %}{{ url_for('dashboard') }}{% else %}{{ url_for('index') }}{% endif %}" class="nav-brand">
+                <span class="brand-mark" aria-hidden="true">AX</span>
+                <span class="brand-title">AI<span>XPLORE</span></span>
             </a>
 
             {% if current_user %}
             <ul class="nav-links">
                 <li class="nav-item">
-                    <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
-                        <i class="fa-solid fa-chart-pie"></i> Dashboard
-                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url_for('explorer') }}" class="{% if request.endpoint == 'explorer' %}active{% endif %}">
-                        <i class="fa-solid fa-compass"></i> AI Explorer
-                    </a>
+                    <a href="{{ url_for('explorer') }}" class="{% if request.endpoint == 'explorer' %}active{% endif %}">AI Explorer</a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url_for('quiz') }}" class="{% if request.endpoint == 'quiz' %}active{% endif %}">
-                        <i class="fa-solid fa-circle-question"></i> Knowledge Quiz
-                    </a>
+                    <a href="{{ url_for('quiz') }}" class="{% if request.endpoint == 'quiz' %}active{% endif %}">Knowledge Quiz</a>
                 </li>
                 {% if current_user.is_admin %}
                 <li class="nav-item">
-                    <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}" style="color: #A78BFA; font-weight: 600;">
-                        <i class="fa-solid fa-shield-halved"></i> Admin Panel
-                    </a>
+                    <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}">Admin Panel</a>
                 </li>
                 {% endif %}
             </ul>
 
             <div class="nav-user">
                 <a href="{{ url_for('profile') }}" class="user-badge" title="View your profile" aria-label="View profile for {{ current_user.name }}">
-                    <i class="fa-solid fa-user-circle"></i>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
                     <span>{{ current_user.name }}</span>
                 </a>
-                <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm" title="Log Out">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm" title="Log Out" aria-label="Log Out">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                 </a>
                 <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
-                    <i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>
+                    <i class="theme-icon" aria-hidden="true"></i><span>Light mode</span>
                 </button>
             </div>
             {% else %}
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="{{ url_for('index') }}#hero" class="{% if request.endpoint == 'index' %}active{% endif %}">Overview</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('index') }}#home-sectors">06 Sectors</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('index') }}#home-paradigms">Comparison</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('index') }}#home-collaboration">Human + AI</a>
+                </li>
+            </ul>
+
             <div class="nav-user">
                 <a href="{{ url_for('login') }}" class="btn btn-secondary btn-sm">Login</a>
                 <a href="{{ url_for('signup') }}" class="btn btn-primary btn-sm">Sign Up</a>
                 <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
-                    <i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>
+                    <i class="theme-icon" aria-hidden="true"></i><span>Light mode</span>
                 </button>
             </div>
             {% endif %}
@@ -93,83 +124,121 @@
     </nav>
     {% endif %}
 
-    <!-- Flash Messages -->
     <div class="flash-container">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
                     <div class="alert alert-{{ category }}">
                         <span>{{ message }}</span>
-                        <button class="alert-close" onclick="this.parentElement.remove();">&times;</button>
+                        <button class="alert-close" type="button" aria-label="Dismiss alert" onclick="this.parentElement.remove();">&times;</button>
                     </div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
     </div>
 
-    <!-- Main Content Area -->
     <main class="main-wrapper">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Floating DailyLife AI Chatbot Widget -->
     {% block chat_widget %}
     <div id="aiChatWidget" class="chat-widget-wrapper">
-        <button id="chatToggleBtn" class="chat-widget-btn" title="Ask DailyLife AI Assistant">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <button id="chatToggleBtn" class="chat-widget-btn" type="button" title="Ask DailyLife AI Assistant" aria-label="Ask DailyLife AI Assistant">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </button>
 
-        <div id="chatWindow" class="chat-window">
+        <div id="chatWindow" class="chat-window" data-lenis-prevent>
             <div class="chat-header">
                 <div class="chat-header-title">
-                    <i class="fa-solid fa-robot"></i>
-                    <span>DailyLife AI Assistant</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                    <span>AIXPLORE Assistant</span>
                 </div>
-                <button id="chatCloseBtn" class="chat-close-btn">&times;</button>
+                <button id="chatCloseBtn" class="chat-close-btn" type="button" aria-label="Close assistant">&times;</button>
             </div>
 
-            <div id="chatMessages" class="chat-messages">
+            <div id="chatMessages" class="chat-messages" data-lenis-prevent>
                 <div class="chat-msg bot">
-                    <div class="msg-avatar">
-                        <i class="fa-solid fa-robot"></i>
+                    <div class="msg-avatar" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/></svg>
                     </div>
                     <div class="msg-bubble">
-                        👋 Hi <strong>{{ current_user.name if current_user else 'Student' }}</strong>! I'm your <strong>DailyLife AI Assistant</strong>.
-                        Ask me anything about how AI is applied in Education, Healthcare, Banking, Transportation, Entertainment, or Software Development!
+                        Hi <strong>{{ current_user.name if current_user else 'Explorer' }}</strong>. I'm your <strong>AIXPLORE Assistant</strong>.
+                        Ask me how AI works across Education, Healthcare, Banking, Transportation, Entertainment, or Software Development.
                     </div>
                 </div>
             </div>
 
             <form id="chatForm" class="chat-input-area">
                 <input type="text" id="chatInput" class="chat-input" placeholder="Ask about AI applications, comparison..." autocomplete="off">
-                <button type="submit" class="chat-send-btn" title="Send Question">
-                    <i class="fa-solid fa-paper-plane"></i>
+                <button type="submit" class="chat-send-btn" title="Send Question" aria-label="Send Question">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                 </button>
             </form>
         </div>
     </div>
     {% endblock %}
 
-    <!-- Footer -->
     {% block footer %}
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-copy">
-                &copy; {{ current_year }} <strong>AI DailyLife</strong> – MCA Mini Project. Built with Flask & Google Gemini.
-                <a href="{{ url_for('admin_dashboard') }}" style="color: var(--text-muted); text-decoration: none; margin-left: 1rem; font-size: 0.85rem;" title="Administrator Dashboard">
-                    <i class="fa-solid fa-shield-halved"></i> Admin Portal
+    <footer class="footer" id="siteFooter">
+        <div class="footer-grid">
+            <div class="footer-brand-col">
+                <a href="{% if current_user %}{{ url_for('dashboard') }}{% else %}{{ url_for('index') }}{% endif %}" class="nav-brand">
+                    <span class="brand-mark" aria-hidden="true">AX</span>
+                    <span class="brand-title">AI<span>XPLORE</span></span>
                 </a>
+                <p class="footer-desc">
+                    An interactive single-page field guide to how Artificial Intelligence operates across six everyday industries, built with Flask &amp; Google Gemini.
+                </p>
             </div>
-            <div class="footer-badge">
-                <i class="fa-solid fa-graduation-cap"></i> MCA Semester I Demonstration
+
+            <div class="footer-col">
+                <p class="eyebrow">Navigate</p>
+                <ul class="footer-links">
+                    {% if current_user %}
+                        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                        <li><a href="{{ url_for('explorer') }}">AI Applications Explorer</a></li>
+                        <li><a href="{{ url_for('quiz') }}">15-Question Quiz</a></li>
+                        <li><a href="{{ url_for('profile') }}">My Profile</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('index') }}#hero">Overview</a></li>
+                        <li><a href="{{ url_for('index') }}#home-sectors">06 Sectors</a></li>
+                        <li><a href="{{ url_for('index') }}#home-paradigms">Comparison</a></li>
+                        <li><a href="{{ url_for('index') }}#home-collaboration">Human + AI</a></li>
+                    {% endif %}
+                </ul>
             </div>
+
+            <div class="footer-col">
+                <p class="eyebrow">Account &amp; Admin</p>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('login') }}">Student Login</a></li>
+                    <li><a href="{{ url_for('signup') }}">Create Account</a></li>
+                    <li><a href="{{ url_for('admin_dashboard') }}">Administrator Portal</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-giant-brand" id="footerGiantBrand" aria-label="AIXPLORE">
+            <span class="footer-giant-word" aria-hidden="true">
+                <span class="giant-char">A</span><span class="giant-char">I</span><span class="giant-char">X</span><span class="giant-char">P</span><span class="giant-char">L</span><span class="giant-char">O</span><span class="giant-char">R</span><span class="giant-char">E</span>
+            </span>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; {{ current_year }} <strong>AIXPLORE</strong>. Built with Flask &amp; Google Gemini.</span>
+            <span class="eyebrow">06 Sectors · Human + AI</span>
         </div>
     </footer>
     {% endblock %}
 
-    <!-- Main JavaScript files -->
-    <script src="{{ url_for('static', filename='js/main.js') }}?v=3"></script>
-    <script src="{{ url_for('static', filename='js/chatbot.js') }}?v=2"></script>
+    <script src="{{ url_for('static', filename='js/vendor/gsap.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/vendor/ScrollTrigger.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/vendor/lenis.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/smooth-scroll.js') }}?v=2" defer></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}?v=3" defer></script>
+    <script src="{{ url_for('static', filename='js/card-stack.js') }}?v=2" defer></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=5" defer></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}?v=3" defer></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

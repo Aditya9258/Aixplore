@@ -5,94 +5,53 @@
 {% block content %}
 <div class="admin-wrapper">
 
-    <!-- Top Admin Header -->
-    <div class="section-header" style="margin-bottom: 2rem;">
+    <div class="section-header">
         <div>
-            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem;">
-                <span class="status-pill explored" style="background: rgba(139, 92, 246, 0.2); color: var(--primary-accent); border: 1px solid var(--primary-accent);">
-                    <i class="fa-solid fa-shield-halved"></i> Administrator Mode
-                </span>
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Database: <strong>SQL database</strong></span>
-            </div>
+            <p class="eyebrow">Database: SQL database</p>
             <h1 class="section-title">Administrator Command Center</h1>
-            <p class="section-subtitle">Real-time overview of registered MCA students, learning activities, quiz metrics, and sector analytics.</p>
+            <p class="section-subtitle">Overview of registered MCA students, learning activities, quiz metrics, and sector analytics.</p>
         </div>
         <div style="display: flex; gap: 0.75rem; align-items: center;">
-            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-sm">
-                <i class="fa-solid fa-arrow-left"></i> Student Portal
-            </a>
-            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline-danger" title="Log Out Admin">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
-            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-sm">&larr; Student Portal</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline-danger" title="Log Out Admin">Logout</a>
         </div>
     </div>
 
-    <!-- Platform Stats Cards -->
-    <div class="stats-overview" style="margin-bottom: 2.5rem;">
-        <!-- Stat 1: Registered Students -->
-        <div class="stat-card glass-panel">
-            <div class="stat-icon purple">
-                <i class="fa-solid fa-users"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ total_students }}</h3>
-                <p>Registered Students</p>
-            </div>
+    <div class="admin-stats-grid">
+        <div class="stat-tile">
+            <span class="stat-tile-label">Registered Students</span>
+            <div class="stat-tile-num" data-count-target="{{ total_students }}">{{ total_students }}</div>
         </div>
 
-        <!-- Stat 2: Quizzes Taken -->
-        <div class="stat-card glass-panel">
-            <div class="stat-icon blue">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ total_quizzes }}</h3>
-                <p>Total Quizzes Taken</p>
-            </div>
+        <div class="stat-tile">
+            <span class="stat-tile-label">Total Quizzes Taken</span>
+            <div class="stat-tile-num" data-count-target="{{ total_quizzes }}">{{ total_quizzes }}</div>
         </div>
 
-        <!-- Stat 3: Average Score -->
-        <div class="stat-card glass-panel">
-            <div class="stat-icon green">
-                <i class="fa-solid fa-chart-line"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ avg_score }} <span style="font-size: 0.9rem; font-weight: 400; color: var(--text-muted);">/ 15</span></h3>
-                <p>Average Quiz Score</p>
-            </div>
+        <div class="stat-tile">
+            <span class="stat-tile-label">Average Quiz Score</span>
+            <div class="stat-tile-num" data-count-target="{{ avg_score }}" data-count-decimals="1" data-count-suffix=" / 15">{{ avg_score }} <span style="font-size: 0.55em; color: var(--text-muted);">/ 15</span></div>
         </div>
 
-        <!-- Stat 4: Sectors Explored -->
-        <div class="stat-card glass-panel">
-            <div class="stat-icon yellow">
-                <i class="fa-solid fa-compass"></i>
-            </div>
-            <div class="stat-info">
-                <h3>{{ total_explorations }}</h3>
-                <p>Sectors Explored</p>
-            </div>
+        <div class="stat-tile">
+            <span class="stat-tile-label">Sectors Explored</span>
+            <div class="stat-tile-num" data-count-target="{{ total_explorations }}">{{ total_explorations }}</div>
         </div>
     </div>
 
-    <!-- Registered Students Management Table -->
-    <div class="glass-panel" style="padding: 1.75rem; margin-bottom: 2.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+    <div class="admin-panel-card">
+        <div class="section-header" style="margin-bottom: 1.25rem;">
             <div>
-                <h2 style="font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fa-solid fa-user-graduate" style="color: var(--primary-accent);"></i> Registered Students
-                </h2>
-                <p style="font-size: 0.85rem; color: var(--text-muted);">Complete registry of students enrolled and their individual engagement metrics.</p>
+                <h2 class="display-title" style="font-size: 1.6rem;">Registered Students</h2>
+                <p class="section-subtitle">Complete registry of students enrolled and their individual engagement metrics.</p>
             </div>
-            <div>
-                <!-- Real-time Search Box -->
-                <div class="admin-search-wrap">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="studentSearchInput" placeholder="Search by name or email..." class="admin-search-input">
-                </div>
+            <div class="admin-search-wrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="studentSearchInput" placeholder="Search by name or email..." class="admin-search-input">
             </div>
         </div>
 
-        <div class="table-responsive">
+        <div class="table-responsive" data-lenis-prevent>
             <table class="admin-table" id="studentsTable">
                 <thead>
                     <tr>
@@ -110,16 +69,14 @@
                         <tr class="student-row">
                             <td>
                                 <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                    <div class="admin-avatar">
-                                        {{ s.name[:2]|upper }}
-                                    </div>
+                                    <div class="admin-avatar">{{ s.name[:2]|upper }}</div>
                                     <div>
                                         <div class="student-name" style="font-weight: 600; color: var(--text-primary);">{{ s.name }}</div>
                                         <div class="student-email" style="font-size: 0.8rem; color: var(--text-muted);">{{ s.email }}</div>
                                     </div>
                                 </div>
                             </td>
-                            <td style="color: var(--text-muted); font-size: 0.85rem;">
+                            <td style="font-size: 0.85rem;">
                                 {% if s.created_at %}
                                     {{ s.created_at.strftime('%b %d, %Y - %I:%M %p') if s.created_at.strftime else s.created_at }}
                                 {% else %}
@@ -127,29 +84,21 @@
                                 {% endif %}
                             </td>
                             <td>
-                                <span class="admin-badge blue">
-                                    <i class="fa-solid fa-list-check"></i> {{ s.quiz_count }} attempts
-                                </span>
+                                <span class="admin-badge blue">{{ s.quiz_count }} attempts</span>
                             </td>
                             <td>
                                 {% if s.highest_score is not none %}
-                                    <span class="admin-badge green">
-                                        <i class="fa-solid fa-trophy"></i> {{ s.highest_score }} / {{ s.total_questions }}
-                                    </span>
+                                    <span class="admin-badge green">{{ s.highest_score }} / {{ s.total_questions }}</span>
                                 {% else %}
                                     <span style="color: var(--text-dim); font-size: 0.85rem;">No quiz yet</span>
                                 {% endif %}
                             </td>
                             <td>
-                                <span class="admin-badge purple" title="{{ s.explored_list|join(', ') }}">
-                                    <i class="fa-solid fa-compass"></i> {{ s.explored_count }} / 6 Sectors
-                                </span>
+                                <span class="admin-badge purple" title="{{ s.explored_list|join(', ') }}">{{ s.explored_count }} / 6 Sectors</span>
                             </td>
                             <td style="text-align: right;">
                                 <form action="{{ url_for('admin_delete_user', user_id=s.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete student {{ s.name }}? This will permanently wipe their quiz history and records.');" style="display: inline;">
-                                    <button type="submit" class="admin-btn-delete" title="Delete Student">
-                                        <i class="fa-solid fa-trash-can"></i> Delete
-                                    </button>
+                                    <button type="submit" class="admin-btn-delete" title="Delete Student">Delete</button>
                                 </form>
                             </td>
                         </tr>
@@ -157,7 +106,6 @@
                     {% else %}
                         <tr>
                             <td colspan="6" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
-                                <i class="fa-solid fa-user-slash" style="font-size: 2rem; margin-bottom: 0.75rem; display: block; opacity: 0.5;"></i>
                                 No students registered yet. Students who register at <code>/signup</code> will appear here automatically.
                             </td>
                         </tr>
@@ -167,41 +115,33 @@
         </div>
     </div>
 
-    <!-- Analytics Bottom Grid -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+    <div class="admin-analytics-grid">
+        <div class="admin-panel-card">
+            <h2 class="display-title" style="font-size: 1.5rem; margin-bottom: 0.25rem;">Industry Exploration Popularity</h2>
+            <p class="section-subtitle" style="margin-bottom: 1.25rem;">Number of students who have completed deep-dive modules in each domain.</p>
 
-        <!-- Sector Popularity -->
-        <div class="glass-panel" style="padding: 1.75rem;">
-            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                <i class="fa-solid fa-chart-pie" style="color: var(--secondary-accent);"></i> Industry Exploration Popularity
-            </h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Number of students who have completed deep-dive modules in each domain.</p>
-
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div style="display: flex; flex-direction: column; gap: 1.1rem;">
                 {% for sec in sector_stats %}
                 <div>
                     <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.35rem;">
                         <span style="font-weight: 600;">{{ sec.name }}</span>
-                        <span style="color: var(--text-muted);">{{ sec.count }} students ({{ sec.percentage }}%)</span>
+                        <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">{{ sec.count }} students ({{ sec.percentage }}%)</span>
                     </div>
                     <div class="admin-progress-bar">
-                        <div class="admin-progress-fill" style="width: {{ sec.percentage }}%;"></div>
+                        <div class="admin-progress-fill" data-progress-pct="{{ sec.percentage }}" style="width: {{ sec.percentage }}%;"></div>
                     </div>
                 </div>
                 {% endfor %}
             </div>
         </div>
 
-        <!-- Recent Quiz Submissions -->
-        <div class="glass-panel" style="padding: 1.75rem;">
-            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
-                <i class="fa-solid fa-clock-rotate-left" style="color: #10B981;"></i> Recent Quiz Submissions
-            </h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">Live stream of latest quiz attempts evaluated by the engine.</p>
+        <div class="admin-panel-card">
+            <h2 class="display-title" style="font-size: 1.5rem; margin-bottom: 0.25rem;">Recent Quiz Submissions</h2>
+            <p class="section-subtitle" style="margin-bottom: 1.25rem;">Latest quiz attempts evaluated by the engine.</p>
 
             {% if recent_quizzes %}
-            <div class="table-responsive">
-                <table class="admin-table mini">
+            <div class="table-responsive" data-lenis-prevent>
+                <table class="admin-table">
                     <thead>
                         <tr>
                             <th>Student</th>
@@ -213,7 +153,7 @@
                         {% for rq in recent_quizzes %}
                         <tr>
                             <td>
-                                <div style="font-weight: 600; font-size: 0.85rem;">{{ rq.user_name }}</div>
+                                <div style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">{{ rq.user_name }}</div>
                                 <div style="font-size: 0.75rem; color: var(--text-muted);">{{ rq.user_email }}</div>
                             </td>
                             <td>
@@ -235,7 +175,6 @@
             </div>
             {% else %}
             <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
-                <i class="fa-solid fa-inbox" style="font-size: 1.75rem; margin-bottom: 0.5rem; display: block; opacity: 0.5;"></i>
                 No quiz attempts recorded yet.
             </div>
             {% endif %}
@@ -247,7 +186,6 @@
 
 {% block extra_js %}
 <script>
-    // Live Student Search Filter
     const searchInput = document.getElementById('studentSearchInput');
     if (searchInput) {
         searchInput.addEventListener('input', function() {
@@ -256,11 +194,7 @@
             rows.forEach(row => {
                 const name = row.querySelector('.student-name')?.textContent.toLowerCase() || '';
                 const email = row.querySelector('.student-email')?.textContent.toLowerCase() || '';
-                if (name.includes(query) || email.includes(query)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
+                row.style.display = (name.includes(query) || email.includes(query)) ? '' : 'none';
             });
         });
     }

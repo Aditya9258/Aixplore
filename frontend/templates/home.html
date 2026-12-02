@@ -1,0 +1,333 @@
+{% extends 'base.html' %}
+
+{% block title %}AIXPLORE – Artificial Intelligence in Daily Life{% endblock %}
+
+{% block content %}
+<div class="home-page">
+
+    <!-- 1. 3D Editorial Hero Section -->
+    <section id="hero" class="home-hero">
+        <div class="home-hero-copy">
+            <p class="eyebrow">AIXPLORE · Single-Page Field Guide</p>
+            <h1 class="home-hero-title">
+                Explore how <em>Artificial Intelligence</em> powers daily life.
+            </h1>
+            <p class="home-hero-desc">
+                <strong>AIXPLORE</strong> is an interactive guide to how machine learning, computer vision, and large language models operate across six everyday industries—complete with paradigm comparisons, Human-in-the-Loop workflows, and an AI tutor.
+            </p>
+            <div class="home-hero-actions">
+                <a href="#home-sectors" class="btn btn-primary">Explore 06 Sectors &darr;</a>
+                <button type="button" id="homeOpenAiBtn" class="btn btn-secondary">Ask AIXPLORE Assistant</button>
+                <a href="{{ url_for('signup') }}" class="btn btn-outline-primary">Create Account &rarr;</a>
+            </div>
+        </div>
+
+        <!-- Trending 3D Perspective Orbital Stage -->
+        <div class="hero-3d-stage" data-tilt-3d aria-hidden="true">
+            <div class="hero-3d-card">
+                <div class="hero-3d-grid-bg"></div>
+                <div class="hero-3d-orbit orbit-1"></div>
+                <div class="hero-3d-orbit orbit-2"></div>
+                <div class="hero-3d-core">
+                    <span class="core-label">CORE</span>
+                    <span class="core-name">AIXPLORE</span>
+                </div>
+                <div class="hero-3d-node node-tl">01 · EDU</div>
+                <div class="hero-3d-node node-tr">02 · MED</div>
+                <div class="hero-3d-node node-ml">03 · FIN</div>
+                <div class="hero-3d-node node-mr">04 · TRN</div>
+                <div class="hero-3d-node node-bl">05 · ENT</div>
+                <div class="hero-3d-node node-br">06 · DEV</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slim Sector Marquee -->
+    <div class="sector-marquee" aria-hidden="true">
+        <div class="sector-marquee-track">
+            {% for _ in range(2) %}
+            <span class="sector-marquee-item"><span class="sector-marquee-dot"></span><span>01 Education</span></span>
+            <span class="sector-marquee-item"><span class="sector-marquee-dot"></span><span>02 Healthcare</span></span>
+            <span class="sector-marquee-item"><span class="sector-marquee-dot"></span><span>03 Banking</span></span>
+            <span class="sector-marquee-item"><span class="sector-marquee-dot"></span><span>04 Transportation</span></span>
+            <span class="sector-marquee-item"><span class="sector-marquee-dot"></span><span>05 Entertainment</span></span>
+            <span class="sector-marquee-item"><span class="sector-marquee-dot"></span><span>06 Software Dev</span></span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- 2. Six Industries Pinned Flying Card Stack -->
+    <section id="home-sectors" class="home-section card-stack-section" data-card-stack data-stack-distance="0.8" data-stack-rotation="10" data-stack-offset-y="20">
+        <div class="card-stack-layout">
+            <div class="card-stack-sidebar">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">06 Industries · Interactive Stack</p>
+                        <h2 class="section-title">Six Industries Transformed by AI</h2>
+                        <p class="section-subtitle">Scroll to fly through each sector or expand any card to inspect real-world applications, examples, benefits, and limitations.</p>
+                    </div>
+                    <a href="{{ url_for('signup') }}" class="btn btn-sm btn-outline-primary">Track Progress &amp; Quiz &rarr;</a>
+                </div>
+
+                <div class="card-stack-hud" aria-live="polite">
+                    <div class="card-stack-hud-top">
+                        <span class="card-stack-counter" data-stack-counter>01 / 06</span>
+                        <span class="card-stack-current" data-stack-current>Education</span>
+                    </div>
+                    <div class="card-stack-progress-track" aria-hidden="true">
+                        <div class="card-stack-progress-fill" data-stack-progress></div>
+                    </div>
+                    <div class="card-stack-dots" data-stack-dots role="tablist" aria-label="Sector cards navigation"></div>
+                </div>
+            </div>
+
+            <div class="card-stack-stage" role="region" aria-label="Six Industries Card Stack">
+                <div class="home-sectors-grid" data-stack-list>
+                    <article class="sector-3d-card" data-stack-card data-stack-title="Education" data-lenis-prevent style="--sector-tint: var(--sector-education);">
+                        <div class="card-stack-dim" data-stack-dim aria-hidden="true"></div>
+                        <div class="sector-3d-inner">
+                            <div class="sector-3d-top">
+                                <span class="sector-numeral">01</span>
+                                <span class="status-pill">NLP &amp; ML</span>
+                            </div>
+                            <h3>Education</h3>
+                            <p>Adaptive learning pathways, Socratic AI tutors, and automated assessment.</p>
+                            <details class="sector-details">
+                                <summary>View breakdown</summary>
+                                <ul>
+                                    <li><strong>Examples:</strong> Duolingo Birdbrain, Khan Academy Khanmigo, Gradescope.</li>
+                                    <li><strong>Benefits:</strong> 24/7 personalized tutoring and instant feedback loops.</li>
+                                    <li><strong>Limits:</strong> Hallucinations, digital divide, academic integrity risks.</li>
+                                </ul>
+                            </details>
+                        </div>
+                    </article>
+
+                    <article class="sector-3d-card" data-stack-card data-stack-title="Healthcare" data-lenis-prevent style="--sector-tint: var(--sector-healthcare);">
+                        <div class="card-stack-dim" data-stack-dim aria-hidden="true"></div>
+                        <div class="sector-3d-inner">
+                            <div class="sector-3d-top">
+                                <span class="sector-numeral">02</span>
+                                <span class="status-pill">Computer Vision</span>
+                            </div>
+                            <h3>Healthcare</h3>
+                            <p>CNN medical scan diagnostics, protein folding, and patient vitals monitoring.</p>
+                            <details class="sector-details">
+                                <summary>View breakdown</summary>
+                                <ul>
+                                    <li><strong>Examples:</strong> DeepMind AlphaFold, Aidoc radiology triage, Apple ECG AI.</li>
+                                    <li><strong>Benefits:</strong> Stage-1 early detection and faster drug discovery.</li>
+                                    <li><strong>Limits:</strong> Black-box interpretability, HIPAA privacy, training bias.</li>
+                                </ul>
+                            </details>
+                        </div>
+                    </article>
+
+                    <article class="sector-3d-card" data-stack-card data-stack-title="Banking &amp; Finance" data-lenis-prevent style="--sector-tint: var(--sector-banking);">
+                        <div class="card-stack-dim" data-stack-dim aria-hidden="true"></div>
+                        <div class="sector-3d-inner">
+                            <div class="sector-3d-top">
+                                <span class="sector-numeral">03</span>
+                                <span class="status-pill">Anomaly Detection</span>
+                            </div>
+                            <h3>Banking &amp; Finance</h3>
+                            <p>Sub-50ms fraud detection, alternative credit scoring, and AML graph analytics.</p>
+                            <details class="sector-details">
+                                <summary>View breakdown</summary>
+                                <ul>
+                                    <li><strong>Examples:</strong> Mastercard Decision Intelligence, JPMorgan COiN, Bank of America Erica.</li>
+                                    <li><strong>Benefits:</strong> Real-time threat blocking and broader credit inclusion.</li>
+                                    <li><strong>Limits:</strong> Fair lending explainability and adversarial identity attacks.</li>
+                                </ul>
+                            </details>
+                        </div>
+                    </article>
+
+                    <article class="sector-3d-card" data-stack-card data-stack-title="Transportation" data-lenis-prevent style="--sector-tint: var(--sector-transportation);">
+                        <div class="card-stack-dim" data-stack-dim aria-hidden="true"></div>
+                        <div class="sector-3d-inner">
+                            <div class="sector-3d-top">
+                                <span class="sector-numeral">04</span>
+                                <span class="status-pill">Sensor Fusion</span>
+                            </div>
+                            <h3>Transportation</h3>
+                            <p>LiDAR/Radar/Camera fusion in autonomous vehicles and smart traffic routing.</p>
+                            <details class="sector-details">
+                                <summary>View breakdown</summary>
+                                <ul>
+                                    <li><strong>Examples:</strong> Waymo One Robotaxi, Tesla FSD, Google Maps GNNs.</li>
+                                    <li><strong>Benefits:</strong> Fewer human-error accidents and lower fleet emissions.</li>
+                                    <li><strong>Limits:</strong> Extreme weather occlusion, rare edge cases, liability laws.</li>
+                                </ul>
+                            </details>
+                        </div>
+                    </article>
+
+                    <article class="sector-3d-card" data-stack-card data-stack-title="Entertainment" data-lenis-prevent style="--sector-tint: var(--sector-entertainment);">
+                        <div class="card-stack-dim" data-stack-dim aria-hidden="true"></div>
+                        <div class="sector-3d-inner">
+                            <div class="sector-3d-top">
+                                <span class="sector-numeral">05</span>
+                                <span class="status-pill">Recommenders</span>
+                            </div>
+                            <h3>Entertainment</h3>
+                            <p>Collaborative filtering feeds, audio modeling, and neural frame upscaling.</p>
+                            <details class="sector-details">
+                                <summary>View breakdown</summary>
+                                <ul>
+                                    <li><strong>Examples:</strong> Netflix personalization, Spotify Discover Weekly, NVIDIA DLSS.</li>
+                                    <li><strong>Benefits:</strong> Discovery across massive catalogs and indie CGI tools.</li>
+                                    <li><strong>Limits:</strong> Filter bubbles, copyright questions, deepfake risks.</li>
+                                </ul>
+                            </details>
+                        </div>
+                    </article>
+
+                    <article class="sector-3d-card" data-stack-card data-stack-title="Software Development" data-lenis-prevent style="--sector-tint: var(--sector-software);">
+                        <div class="card-stack-dim" data-stack-dim aria-hidden="true"></div>
+                        <div class="sector-3d-inner">
+                            <div class="sector-3d-top">
+                                <span class="sector-numeral">06</span>
+                                <span class="status-pill">LLMs &amp; SAST</span>
+                            </div>
+                            <h3>Software Development</h3>
+                            <p>Code synthesis, automated unit test generation, and static security scanning.</p>
+                            <details class="sector-details">
+                                <summary>View breakdown</summary>
+                                <ul>
+                                    <li><strong>Examples:</strong> GitHub Copilot, Snyk DeepCode, Gemini CLI.</li>
+                                    <li><strong>Benefits:</strong> Faster prototyping, test coverage, and style consistency.</li>
+                                    <li><strong>Limits:</strong> Subtle logic bugs, package hallucinations, over-reliance.</li>
+                                </ul>
+                            </details>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Computing Paradigms Comparison -->
+    <section id="home-paradigms" class="comparison-section">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Core Foundations</p>
+                <h2 class="section-title">Traditional Software vs Automation vs AI</h2>
+                <p class="section-subtitle">Understand the architectural boundary between deterministic rules, scripted workflows, and data-driven learning.</p>
+            </div>
+        </div>
+
+        <div class="comparison-infographic" role="group" aria-labelledby="home-cap-title">
+            <div class="comparison-infographic-heading">
+                <div>
+                    <h3 id="home-cap-title">Capability comparison</h3>
+                    <p>Qualitative overview based on how each approach works.</p>
+                </div>
+                <div class="comparison-legend" aria-label="Scale: low, some, high">
+                    <span><i class="legend-dot low"></i>Low</span>
+                    <span><i class="legend-dot some"></i>Some</span>
+                    <span><i class="legend-dot high"></i>High</span>
+                </div>
+            </div>
+            <div class="capability-grid">
+                <div class="capability-grid-heading">Capability</div>
+                <div class="capability-grid-heading">Traditional</div>
+                <div class="capability-grid-heading">Automation</div>
+                <div class="capability-grid-heading">AI</div>
+                <div class="capability-name">Follows explicit rules</div>
+                <div class="capability-cell"><span class="capability-meter high"><i></i></span><span>High</span></div>
+                <div class="capability-cell"><span class="capability-meter some"><i></i></span><span>Some</span></div>
+                <div class="capability-cell"><span class="capability-meter some"><i></i></span><span>Some</span></div>
+                <div class="capability-name">Automates repeatable work</div>
+                <div class="capability-cell"><span class="capability-meter low"><i></i></span><span>Low</span></div>
+                <div class="capability-cell"><span class="capability-meter high"><i></i></span><span>High</span></div>
+                <div class="capability-cell"><span class="capability-meter some"><i></i></span><span>Some</span></div>
+                <div class="capability-name">Learns from data</div>
+                <div class="capability-cell"><span class="capability-meter low"><i></i></span><span>Low</span></div>
+                <div class="capability-cell"><span class="capability-meter low"><i></i></span><span>Low</span></div>
+                <div class="capability-cell"><span class="capability-meter high"><i></i></span><span>High</span></div>
+                <div class="capability-name">Adapts to new patterns</div>
+                <div class="capability-cell"><span class="capability-meter low"><i></i></span><span>Low</span></div>
+                <div class="capability-cell"><span class="capability-meter low"><i></i></span><span>Low</span></div>
+                <div class="capability-cell"><span class="capability-meter high"><i></i></span><span>High</span></div>
+            </div>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="comparison-card" data-tilt-3d>
+                <span class="comp-badge">01 · Traditional Software</span>
+                <h3>Rule-Based Systems</h3>
+                <p class="section-subtitle">Built on deterministic <code>if-then-else</code> conditional logic strictly defined by programmers.</p>
+            </div>
+            <div class="comparison-card" data-tilt-3d>
+                <span class="comp-badge">02 · Automation</span>
+                <h3>Workflow Execution</h3>
+                <p class="section-subtitle">Executes repetitive sequences and batch scripts (cron, RPA) to save manual labor.</p>
+            </div>
+            <div class="comparison-card highlight" data-tilt-3d>
+                <span class="comp-badge">03 · Artificial Intelligence</span>
+                <h3>Data-Driven Intelligence</h3>
+                <p class="section-subtitle">Extracts statistical patterns from large datasets to predict outcomes and adapt to ambiguity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Human + AI Collaboration Workflow -->
+    <section id="home-collaboration" class="collaboration-section">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Human-in-the-Loop</p>
+                <h2 class="section-title">Human + AI Collaboration Workflow</h2>
+                <p class="section-subtitle">AI amplifies human speed and synthesis while humans retain ethical judgment and final accountability.</p>
+            </div>
+        </div>
+
+        <div class="workflow-track-wrap">
+            <div class="workflow-connector-line" aria-hidden="true">
+                <div class="workflow-connector-progress" id="workflowConnectorProgress"></div>
+            </div>
+            <div class="workflow-container">
+                <div class="workflow-step">
+                    <div class="step-number">01</div>
+                    <div class="step-title">Human Input</div>
+                    <div class="step-desc">Defines the goal, parameters, and ethical context.</div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">02</div>
+                    <div class="step-title">AI Processing</div>
+                    <div class="step-desc">Scans data, identifies correlations, and computes probabilities.</div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">03</div>
+                    <div class="step-title">AI Suggestions</div>
+                    <div class="step-desc">Generates drafts, clinical flags, fraud alerts, or routes.</div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">04</div>
+                    <div class="step-title">Human Review</div>
+                    <div class="step-desc">Verifies accuracy, filters hallucinations, and checks fairness.</div>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">05</div>
+                    <div class="step-title">Final Decision</div>
+                    <div class="step-desc">Takes legal and moral responsibility for execution.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('homeOpenAiBtn')?.addEventListener('click', () => {
+        const chatWindow = document.getElementById('chatWindow');
+        if (chatWindow) {
+            chatWindow.classList.add('open');
+            if (window.__aiDailyLifeLenis) window.__aiDailyLifeLenis.stop();
+            document.getElementById('chatInput')?.focus();
+        }
+    });
+</script>
+{% endblock %}
