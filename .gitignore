@@ -11,6 +11,17 @@ ai_dailylife.db
 
 # Environment variables
 .env
+.ENV
+backend/.env
+backend/.ENV
+*.env.local
+
+# Node.js
+node_modules/
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+.mongodb-data/
 
 # Virtual environment
 venv/
