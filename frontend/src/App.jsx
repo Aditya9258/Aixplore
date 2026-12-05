@@ -1,3 +1,4 @@
+import { Component } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -20,9 +21,31 @@ function ProtectedRoute({ children, adminOnly = false }) {
     return children;
 }
 
+class ErrorBoundary extends Component {
+    constructor(props) {
+        super(props);
+        this.state = { error: null };
+    }
+    static getDerivedStateFromError(error) {
+        return { error };
+    }
+    render() {
+        if (this.state.error) {
+            return (
+                <div style={{ padding: '2rem', fontFamily: 'monospace', color: '#F4F6F5', background: '#0B0D0E', minHeight: '100vh' }}>
+                    <h2 style={{ color: '#C8FF2E' }}>AIXPLORE Runtime Error</h2>
+                    <pre style={{ whiteSpace: 'pre-wrap', marginTop: '1rem' }}>{String(this.state.error?.stack || this.state.error)}</pre>
+                </div>
+            );
+        }
+        return this.props.children;
+    }
+}
+
 export default function App() {
     return (
-        <ThemeProvider>
+        <ErrorBoundary>
+            <ThemeProvider>
             <AuthProvider>
                 <BrowserRouter>
                     <Layout>
@@ -42,5 +65,6 @@ export default function App() {
                 </BrowserRouter>
             </AuthProvider>
         </ThemeProvider>
+        </ErrorBoundary>
     );
 }
