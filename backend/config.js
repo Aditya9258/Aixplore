@@ -38,10 +38,11 @@ const Config = {
 
     ADMIN_EMAIL: (process.env.ADMIN_EMAIL || 'team2mcaaids@gmail.com').trim().toLowerCase(),
     ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || '',
+    FRONTEND_URL: (process.env.FRONTEND_URL || '').trim().replace(/\/+$/, ''),
 
     SESSION_COOKIE_HTTPONLY: true,
-    SESSION_COOKIE_SAMESITE: 'lax',
-    SESSION_COOKIE_SECURE: isProduction,
+    SESSION_COOKIE_SAMESITE: process.env.FRONTEND_URL ? 'none' : 'lax',
+    SESSION_COOKIE_SECURE: isProduction || Boolean(process.env.FRONTEND_URL),
 };
 
 if (isProduction && !process.env.SECRET_KEY) {

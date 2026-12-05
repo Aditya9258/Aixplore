@@ -27,6 +27,20 @@ app.set('trust proxy', 1);
 // Middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+if (Config.FRONTEND_URL) {
+    app.use((req, res, next) => {
+        const allowed = Config.FRONTEND_URL.split(',').map((u) => u.trim()).filter(Boolean);
+        const origin = req.headers.origin;
+        if (origin && allowed.includes(origin)) {
+            res.setHeader('Access-Control-Allow-Origin', origin);
+            res.setHeader('Access-Control-Allow-Credentials', 'true');
+            res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+            res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+        }
+        if (req.method === 'OPTIONS') return res.sendStatus(204);
+        return next();
+    });
+}
 if (fs.existsSync(DIST_DIR)) {
     app.use(express.static(DIST_DIR));
     app.get(/^\/(?!api\/|healthz$)[^.]*$/, (req, res) => {

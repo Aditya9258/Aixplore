@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SECTORS_DETAIL } from '../data/sectorsData';
+import { apiFetch } from '../utils/api';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,7 +21,7 @@ export default function ExplorerPage() {
     const [activeSection, setActiveSection] = useState('sector-education');
 
     useEffect(() => {
-        fetch('/api/explorer', { credentials: 'include' })
+        apiFetch('/api/explorer')
             .then((r) => r.json())
             .then((res) => {
                 if (res.success && Array.isArray(res.explored)) setExploredSet(res.explored);
@@ -118,10 +119,9 @@ export default function ExplorerPage() {
 
     const handleMarkExplored = async (apiName) => {
         try {
-            const res = await fetch('/api/mark-explored', {
+            const res = await apiFetch('/api/mark-explored', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                credentials: 'include',
                 body: JSON.stringify({ industry_name: apiName }),
             });
             const data = await res.json();

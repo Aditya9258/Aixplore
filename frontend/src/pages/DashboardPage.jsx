@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useAuth } from '../context/AuthContext';
 import { animateCountUps, attachTiltAndMagnetic } from '../utils/gsapHelpers';
+import { apiFetch } from '../utils/api';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,7 +16,7 @@ export default function DashboardPage() {
     const [data, setData] = useState(null);
 
     useEffect(() => {
-        fetch('/api/dashboard', { credentials: 'include' })
+        apiFetch('/api/dashboard')
             .then((r) => r.json())
             .then((res) => {
                 if (res.success) setData(res);

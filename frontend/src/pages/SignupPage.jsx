@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useAuth } from '../context/AuthContext';
 import { AuthNetworkSvg } from './LoginPage';
+import { apiFetch } from '../utils/api';
 
 export default function SignupPage() {
     const { user, addFlash } = useAuth();
@@ -31,10 +32,9 @@ export default function SignupPage() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch('/api/auth/signup', {
+            const res = await apiFetch('/api/auth/signup', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                credentials: 'include',
                 body: JSON.stringify({ name, email, password, confirm_password: confirmPassword }),
             });
             const data = await res.json();

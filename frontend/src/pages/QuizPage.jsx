@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { QUIZ_QUESTIONS } from '../data/sectorsData';
+import { apiFetch } from '../utils/api';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -51,10 +52,9 @@ export default function QuizPage() {
     const handleFinish = async () => {
         setFinished(true);
         try {
-            await fetch('/api/save-quiz-result', {
+            await apiFetch('/api/save-quiz-result', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                credentials: 'include',
                 body: JSON.stringify({ score, total_questions: total }),
             });
         } catch {}

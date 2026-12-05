@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useAuth } from '../context/AuthContext';
 import { animateCountUps } from '../utils/gsapHelpers';
+import { apiFetch } from '../utils/api';
 
 export default function AdminPage() {
     const { logout, addFlash } = useAuth();
@@ -13,7 +14,7 @@ export default function AdminPage() {
 
     const loadDashboard = useCallback(async () => {
         try {
-            const res = await fetch('/api/admin/dashboard', { credentials: 'include' });
+            const res = await apiFetch('/api/admin/dashboard');
             const json = await res.json();
             if (json.success) setData(json);
         } catch {}
@@ -45,7 +46,7 @@ export default function AdminPage() {
             return;
         }
         try {
-            const res = await fetch(`/api/admin/users/${s.id}`, { method: 'DELETE', credentials: 'include' });
+            const res = await apiFetch(`/api/admin/users/${s.id}`, { method: 'DELETE' });
             const json = await res.json();
             if (json.success) {
                 addFlash(json.message, 'success');

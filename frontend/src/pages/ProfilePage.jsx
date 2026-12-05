@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../utils/api';
 
 export default function ProfilePage() {
     const { logout } = useAuth();
@@ -10,7 +11,7 @@ export default function ProfilePage() {
     const [profileUser, setProfileUser] = useState(null);
 
     useEffect(() => {
-        fetch('/api/profile', { credentials: 'include' })
+        apiFetch('/api/profile')
             .then((r) => r.json())
             .then((res) => {
                 if (res.success) setProfileUser(res.profile_user);

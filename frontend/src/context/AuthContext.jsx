@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { apiFetch } from '../utils/api';
 
 const AuthContext = createContext(null);
 
@@ -21,7 +22,7 @@ export function AuthProvider({ children }) {
 
     const refreshUser = useCallback(async () => {
         try {
-            const res = await fetch('/api/me', { credentials: 'include' });
+            const res = await apiFetch('/api/me');
             const data = await res.json();
             setUser(data.user || null);
         } catch {
@@ -37,7 +38,7 @@ export function AuthProvider({ children }) {
 
     const logout = useCallback(async () => {
         try {
-            const res = await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+            const res = await apiFetch('/api/auth/logout', { method: 'POST' });
             const data = await res.json();
             setUser(null);
             addFlash(data.message || 'You have been logged out successfully.', 'info');
